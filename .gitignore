@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node (cloud-relay, site)
+node_modules/
+.wrangler/
+.dev.vars
+npm-debug.log*
+
+# Secrets and local configuration: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+license.json
+oauth_state.json
+
+# Clavis runtime state (normally lives in CLAVIS_HOME; listed as a safety net)
+.clavis/
+.clavis-staging*/
+.clavis-staging*
+*.db
+*.db-wal
+*.db-shm
+audit.jsonl
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local agent state and worktrees
+.claude/
+.worktrees/

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Clavis MCP — Kinetic Sovereign Cross-AI Hub">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06090F"/>
+      <stop offset="100%" stop-color="#0C1320"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="130" x2="420" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06090F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#142030" stroke-width="1">
+    <path d="M0 105 H1200 M0 210 H1200 M0 315 H1200 M0 420 H1200 M0 525 H1200"/>
+    <path d="M120 0 V630 M240 0 V630 M360 0 V630 M480 0 V630 M600 0 V630 M720 0 V630 M840 0 V630 M960 0 V630 M1080 0 V630"/>
+  </g>
+  <circle cx="242" cy="315" r="210" fill="url(#glow)"/>
+  <g stroke="url(#accent)" stroke-linecap="round" opacity="0.4">
+    <line x1="65" y1="435" x2="178" y2="352" stroke-width="4"/>
+    <line x1="90" y1="470" x2="195" y2="394" stroke-width="2.5"/>
+    <line x1="82" y1="395" x2="160" y2="338" stroke-width="2.5"/>
+  </g>
+  <path d="M168 250 L108 315 L168 380" stroke="#00F0FF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M316 250 L376 315 L316 380" stroke="#10B981" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 452 L276 176 L308 176 L222 452 Z" fill="#E0F2FE"/>
+  <path d="M242 260 L272 315 L242 370 L212 315 Z" fill="#06090F" stroke="url(#accent)" stroke-width="8"/>
+  <circle cx="242" cy="315" r="14" fill="#FFFFFF"/>
+  <circle cx="292" cy="176" r="10" fill="#00F0FF"/>
+  <text x="455" y="232" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="84" font-weight="700" letter-spacing="-2">Clavis MCP</text>
+  <text x="455" y="302" fill="#00F0FF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="31" font-weight="600">Supersonic Sovereign Hub for Every AI Client</text>
+  <text x="455" y="368" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24">Code Graph · Cross-AI Memory · OAuth 2.1 Web Gateway</text>
+  <text x="455" y="408" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24">Git-Worktree CLI Sandbox · GDPR &amp; Secret Firewall</text>
+  <rect x="455" y="448" width="320" height="52" rx="10" fill="#0B1F1C" stroke="#10B981" stroke-width="1.8"/>
+  <text x="484" y="482" fill="#6EE7B7" font-family="ui-monospace, Consolas, monospace" font-size="22">uvx clavis-mcp init</text>
+</svg>

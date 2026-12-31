@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest an improvement to Clavis MCP.
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first: a clear problem makes a proposal easy to judge.
+        The core stays pure standard library, local-first and fail-closed; see [SPEC.md](https://github.com/BiscuitMandatory/clavis/blob/main/SPEC.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should Clavis do? Include tool names, arguments or configuration if you have them in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use today, or other designs you weighed.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Code index (recall, symbols, references, project map)
+        - Shared memory (learnings, decisions)
+        - Firewall (secret and personal-data scrubbing)
+        - Runner (Iron Wall, worktrees)
+        - Gateway (OAuth 2.1, HTTP, SSE, stdio)
+        - Federation adapters
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Design constraints
+      options:
+        - label: The proposal needs no new runtime dependency in the Python stdlib core.
+        - label: The proposal keeps secrets and personal data out of tool results, logs and stored state.
+        - label: I am willing to open a pull request for this.

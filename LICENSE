@@ -1,0 +1,103 @@
+Clavis MCP Sovereign & Commercial Dual License v1.0
+SPDX License Identifier: LicenseRef-Clavis-Sovereign-Dual-1.0
+Copyright 2026 BiscuitMandatory. All Rights Reserved.
+
+===============================================================================
+1. EXCLUSIVE CREATOR OWNERSHIP & SOVEREIGNTY
+===============================================================================
+"Clavis MCP" (including all source code, algorithms, schemas, compliance
+engines, documentation, visual assets, and MCP registry identifiers under
+`io.github.BiscuitMandatory/clavis-mcp`) is the exclusive intellectual property
+of its original Creator and sole Copyright and Trademark Owner:
+
+  BiscuitMandatory (https://github.com/BiscuitMandatory)
+
+No right, title, ownership interest, or implied license is transferred except
+as expressly granted in writing below or by a valid RFC 8032 Ed25519 signed
+`CLV1.*` license certificate issued directly by BiscuitMandatory.
+
+===============================================================================
+2. SOVEREIGN OWNER GRANT (`sovereign-owner`)
+===============================================================================
+BiscuitMandatory, and any workstation or relay node holding a valid
+`sovereign-owner` RFC 8032 Ed25519 `CLV1.*` certificate signed by the Creator's
+private Ed25519 key (public key hex:
+`eb6a43b8a2d39289b3b4a61a2d2fceea9c2e7106005b913d70177e82cf4e82ae`),
+holds unrestricted, perpetual, worldwide rights to use, modify, deploy,
+federate, seal, commercialize, sublicense, OEM-embed, and dual-license
+Clavis MCP without limitation.
+
+===============================================================================
+3. COMMERCIAL & REGULATED SECTOR LICENSES (`commercial-pro`, `enterprise-gov`)
+===============================================================================
+Commercial production deployment, non-loopback or WAN gateway/edge/relay
+operation, multi-node peer synchronization, cross-node AI delegation, public
+sector or regulated enterprise governance profiles (`compliance_policy.json`),
+statutory assurance packs (`clavis compliance pack`), public-sector CKAN
+harvesting (`gov_harvest_ckan`), and statutory RA-FS / Bokforingslagen archive
+bundle sealing (`clavis compliance archive-bundle`) require an active,
+unexpired RFC 8032 Ed25519 `CLV1.*` license certificate issued directly by
+BiscuitMandatory:
+
+  - `commercial-pro`: Commercial production use, non-loopback/WAN gateway,
+    edge proxy/worker, relay tunnels, and multi-node peer federation for the
+    licensed holder and authorized nodes specified in the signed certificate.
+  - `enterprise-gov`: All `commercial-pro` rights plus EU & Swedish regulated
+    sector profiles (`statlig_myndighet`, `juridik_advokat`,
+    `foretag_enterprise`, `sakerhetsskydd_airgap`), all 10 compliance assurance
+    packs, `gov_harvest_ckan`, and RA-FS / Bokforingslagen archive sealing.
+
+Each signed license is strictly non-transferable and bound to the holder,
+expiration date, scope, and authorized nodes encoded inside the Ed25519-signed
+payload.
+
+===============================================================================
+4. LIMITED LOCAL EVALUATION GRANT (`community-eval`)
+===============================================================================
+Without an active Ed25519 `CLV1.*` license certificate, You are granted a
+limited, revocable, non-exclusive, non-transferable, royalty-free right to
+evaluate Clavis MCP solely for personal, non-commercial, single-workstation
+testing on local loopback (`127.0.0.1` / `localhost` / `::1`) or `stdio`.
+Under `community-eval`, commercial production use, multi-user hosting,
+non-loopback/WAN exposure, peer federation, and regulated compliance packs are
+not licensed and are disabled at runtime.
+
+===============================================================================
+5. PROHIBITIONS & ANTI-CIRCUMVENTION
+===============================================================================
+Except under an express written agreement signed by BiscuitMandatory, You may
+NOT:
+  (a) Redistribute, sell, lease, sublicense, publish, mirror, or disclose the
+      Clavis MCP source code, binaries, tests, or packaging assets;
+  (b) Remove, alter, obscure, or bypass license verification checks, Ed25519
+      trusted issuer keys, copyright notices, or `NOTICE` attributions;
+  (c) Offer Clavis MCP as a hosted SaaS, managed MCP gateway, or embedded OEM
+      component to third parties without a `commercial-pro`, `enterprise-gov`,
+      or written OEM agreement from BiscuitMandatory.
+
+===============================================================================
+6. TRADEMARKS
+===============================================================================
+"Clavis MCP", "Clavis Sovereign Context Suite", all Clavis logos and visual
+marks, and "BiscuitMandatory" are exclusive trademarks and trade names of
+BiscuitMandatory. No trademark license is granted to third parties except as
+strictly necessary to identify the origin of unmodified licensed distributions.
+
+===============================================================================
+7. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+===============================================================================
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, CLAVIS MCP IS PROVIDED
+"AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR
+NON-INFRINGEMENT. EXCEPT WHERE PROHIBITED BY MANDATORY LAW (SUCH AS INTENT OR
+GROSS NEGLIGENCE), BISCUITMANDATORY SHALL NOT BE LIABLE FOR ANY INDIRECT,
+INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR COMMERCIAL DAMAGES ARISING OUT OF THE
+USE OF OR INABILITY TO USE CLAVIS MCP.
+
+===============================================================================
+8. GOVERNING LAW & JURISDICTION
+===============================================================================
+This License is governed by the laws of Sweden and applicable European Union
+law, excluding conflict-of-law principles. Any dispute arising out of or in
+connection with this License shall be subject to the exclusive jurisdiction of
+the Swedish courts, unless mandatory statutory law provides otherwise.

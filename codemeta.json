@@ -1,0 +1,52 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "io.github.BiscuitMandatory/clavis-mcp",
+  "name": "Clavis MCP",
+  "version": "1.0.0",
+  "description": "Sovereign local-first Model Context Protocol (MCP) context gateway with token-budgeted 20-language code recall, 23 tools, 7 resources, 6 prompts, 23-detector GDPR/Swedish firewall, RFC 6962 Merkle ledger, dual SPDX-2.3 and CycloneDX 1.6 SBOMs, RFC 8032 Ed25519 archive sealing, and EU/Swedish regulatory compliance.",
+  "license": "LicenseRef-Clavis-Sovereign-Dual-1.0",
+  "codeRepository": "https://github.com/BiscuitMandatory/clavis",
+  "url": "https://biscuitmandatory.github.io/clavis/",
+  "issueTracker": "https://github.com/BiscuitMandatory/clavis/issues",
+  "programmingLanguage": "Python >=3.11",
+  "runtimePlatform": "Python Standard Library",
+  "operatingSystem": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "developmentStatus": "active",
+  "softwareRequirements": [],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "govtech",
+    "gdpr",
+    "eu-ai-act",
+    "nis2",
+    "cyber-resilience-act",
+    "dora",
+    "sweden",
+    "oauth2",
+    "ed25519",
+    "merkle-tree",
+    "spdx-sbom",
+    "cyclonedx-sbom",
+    "sqlite-fts5",
+    "zero-dependencies"
+  ],
+  "copyrightYear": 2026,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "BiscuitMandatory",
+    "url": "https://github.com/BiscuitMandatory"
+  },
+  "author": [
+    {
+      "@type": "Person",
+      "name": "BiscuitMandatory",
+      "url": "https://github.com/BiscuitMandatory"
+    }
+  ]
+}

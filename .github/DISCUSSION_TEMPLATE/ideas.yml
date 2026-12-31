@@ -1,0 +1,49 @@
+title: "idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a feature, adapter, firewall detector or usability improvement. Describe the problem first: a clear problem makes an idea easy to judge.
+        The core stays pure standard library, local-first and fail-closed; see [SPEC.md](https://github.com/BiscuitMandatory/clavis/blob/main/SPEC.md).
+        Remove tokens, PINs and personal data from everything you paste.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of idea
+      options:
+        - Feature or tool
+        - Federation adapter
+        - Firewall detector
+        - User experience or documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What should Clavis do? Include tool names, arguments or configuration if you have them in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use today, or other designs you weighed.
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Design constraints
+      options:
+        - label: Zero runtime dependencies - the idea needs no new runtime dependency in the Python stdlib core.
+        - label: Local-first - the idea works without sending code, memory or prompts to a remote service.
+        - label: Fail-closed - on error or doubt the idea denies or redacts instead of allowing.
+        - label: I am willing to open a pull request for this.

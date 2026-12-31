@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Clavis MCP v1.0.0: sovereign token-budgeted code context for every AI client</title>
+  <meta name="description" content="Clavis MCP v1.0.0 is a local-first sovereign MCP context gateway: 23 native MCP tools, MCP resources and prompts, a 20-language Clavis Visibility-Scoped Property Graph with multi-turn session delta caching, 22 local AI clients + OAuth 2.1 cloud connectors, Clavis 3-Layer Recursive Unbake GDPR firewall, Clavis RFC 6962 Merkle Ledger, SPDX-2.3 SBOM, 4-AI Hub and Blue/Green self-healing daemon.">
+  <link rel="canonical" href="https://biscuitmandatory.github.io/clavis/">
+  <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#06090f" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clavis MCP">
+  <meta property="og:title" content="Clavis MCP v1.0.0: the right 500 tokens, not the whole repo">
+  <meta property="og:description" content="Sovereign local-first MCP context gateway: 23 MCP tools + resources &amp; prompts, 20-language Clavis 3-Way RRF Recall graph, 22 local clients + cloud OAuth 2.1 connectors, Clavis 3-Layer Recursive Unbake GDPR firewall, Clavis RFC 6962 Merkle Ledger, zero runtime dependencies. Sovereign &amp; Commercial Dual License v1.0.">
+  <meta property="og:url" content="https://biscuitmandatory.github.io/clavis/">
+  <meta property="og:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clavis MCP emblem beside the command uvx clavis-mcp init">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clavis MCP v1.0.0: the right 500 tokens, not the whole repo">
+  <meta name="twitter:description" content="Sovereign local-first MCP gateway with 23 MCP tools, Clavis 3-Way RRF Recall graph, Clavis GDPR firewall, Clavis RFC 6962 Merkle Ledger and 4-AI Hub.">
+  <meta name="twitter:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <meta name="twitter:image:alt" content="Clavis MCP emblem beside the command uvx clavis-mcp init">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="clavis-icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+  <script type="module" src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Clavis MCP",
+    "description": "Sovereign local-first MCP context gateway: 23 MCP tools, MCP resources and prompts, token-budgeted Clavis 3-Way RRF Recall in 20 languages, session-delta compression, shared AI memory, Clavis 3-Layer Recursive Unbake GDPR firewall, Iron Wall CLI runner, 4-AI Hub and Clavis RFC 6962 Merkle Ledger.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "1.0.0",
+    "softwareRequirements": "Python 3.11 or later",
+    "url": "https://biscuitmandatory.github.io/clavis/",
+    "image": "https://biscuitmandatory.github.io/clavis/clavis-icon.jpg",
+    "license": "https://github.com/BiscuitMandatory/clavis/blob/main/LICENSE",
+    "sameAs": "https://pypi.org/project/clavis-mcp/",
+    "author": { "@type": "Person", "name": "BiscuitMandatory" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">Clavis MCP</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#pricing">Support</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="compliance.html">Compliance</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" hidden aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="star-link" href="https://pypi.org/project/clavis-mcp/" aria-label="Clavis MCP on PyPI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+          <span>PyPI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title"><span>The right 500 tokens.</span> <span>Not the whole repo.</span></h1>
+            <p class="lede">Clavis MCP v1.0.0 is a sovereign, local-first context gateway exposing 23 native MCP tools, 7 built-in resources, 3 resource URI templates, and 6 turnkey prompts across 22 local AI coding clients and cloud OAuth 2.1 connectors. It answers questions in 20 languages using an 85%-slimmed Clavis Visibility-Scoped Property Graph and Clavis 3-Way RRF Recall, cuts repeat multi-turn tokens by <span data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</span> with <code>[IN_SESSION]</code> delta caching, unbakes encoded secrets up to 3 layers deep across 23 built-in detectors (+ 3 sector packs), syncs shared engineering memory across Dual-PC nodes, orchestrates a 4-AI Hub via subscription CLIs (including <code>agy</code>) and APIs, and anchors every event in a Clavis RFC 6962 Merkle Ledger.</p>
+            <div class="cmd">
+              <code id="cmd-init">uvx clavis-mcp init</code>
+              <button class="copy-btn" type="button" data-copy="cmd-init" aria-label="Copy the command uvx clavis-mcp init">Copy</button>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="docs.html#quickstart">Get Started Free</a>
+              <a class="btn btn-ghost" href="https://pypi.org/project/clavis-mcp/">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.900 3.900 0 0 1 1-2.700c-.1-.300-.4-1.300.1-2.700 0 0 .8-.3 2.700 1a9.400 9.400 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.400.2 2.400.1 2.700a3.900 3.900 0 0 1 1 2.700c0 3.900-2.300 4.700-4.600 5 .4.300.700.900.700 1.900V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+                View on PyPI
+              </a>
+            </div>
+            <p class="note">Version 1.0.0 Sovereign. Dual-licensed (<code>LicenseRef-Clavis-Sovereign-Dual-1.0</code>). Pure Python standard library (SPDX-2.3 verified), Python 3.11 or later.</p>
+          </div>
+          <div class="stage">
+            <img class="stage-art" src="clavis-icon.jpg" alt="Clavis MCP kinetic AI and coding key emblem" width="512" height="512" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+
+        <dl class="readout" aria-label="Measured on Clavis's own source code">
+          <div>
+            <dt>fewer tokens than sending the whole corpus</dt>
+            <dd data-bench="recall_project.token_cut_vs_full_corpus_pct" data-fmt="pct">99.88%</dd>
+          </div>
+          <div>
+            <dt>fewer tokens than reading the files that hold the answer</dt>
+            <dd data-bench="recall_project.token_cut_vs_hit_files_pct" data-fmt="pct">99.65%</dd>
+          </div>
+          <div>
+            <dt>repeat multi-turn token cut via <code>[IN_SESSION]</code> delta cache</dt>
+            <dd data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</dd>
+          </div>
+          <div>
+            <dt>to index <span data-bench="corpus.files" data-fmt="int">25</span> files and <span data-bench="corpus.symbols" data-fmt="int">1,434</span> symbols</dt>
+            <dd data-bench="timing_ms.index" data-fmt="ms">1285 ms</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="setup-title">Connect the AI client you already use</h2>
+          <p>Start the gateway once with <code>clavis serve</code> (or run the headless Blue/Green supervisor with <code>clavis daemon start</code>). Every HTTP client signs in the same way: it registers itself via OAuth 2.1 + PKCE, then you approve it with the PIN shown in your terminal.</p>
+          <p>For clients on your workstation there is a one-command shortcut: <code>clavis init</code> registers Clavis as a local stdio server across 22 supported AI clients — Antigravity, Claude Code, Claude Desktop, Codex, Grok CLI, GrokBot, GrokBuild, Copilot CLI, Cursor, VS Code, Windsurf, Zed, Cline, Roo Code, Kilo Code, Continue, OpenCode, Trae, Kiro, Amazon Q, JetBrains Junie and Augment Code — while <code>clavis connect</code> prints cloud OAuth 2.1 &amp; tunnel recipes and <code>clavis export-rules</code> writes token-minimal agent instructions. On Windows, pass <code>--windowless</code> to bind <code>pythonw.exe -u</code> with zero console windows.</p>
+        </div>
+
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="AI clients">
+            <button type="button" role="tab" id="tab-claude-ai" aria-controls="panel-claude-ai" aria-selected="true">Claude.ai (OAuth)</button>
+            <button type="button" role="tab" id="tab-chatgpt" aria-controls="panel-chatgpt" aria-selected="false" tabindex="-1">ChatGPT</button>
+            <button type="button" role="tab" id="tab-grok" aria-controls="panel-grok" aria-selected="false" tabindex="-1">Grok</button>
+            <button type="button" role="tab" id="tab-muse" aria-controls="panel-muse" aria-selected="false" tabindex="-1">Meta Muse</button>
+            <button type="button" role="tab" id="tab-claude-code" aria-controls="panel-claude-code" aria-selected="false" tabindex="-1">Claude Code</button>
+            <button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex</button>
+            <button type="button" role="tab" id="tab-editors" aria-controls="panel-editors" aria-selected="false" tabindex="-1">Cursor &amp; VS Code</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-claude-ai" aria-labelledby="tab-claude-ai" tabindex="0">
+            <h3>Claude.ai</h3>
+            <ol>
+              <li>Claude connects from Anthropic's cloud, so serve the gateway on a public HTTPS origin behind your own TLS proxy or tunnel.
+                <div class="code">
+                  <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="code-claude-ai">Copy</button></div>
+                  <pre tabindex="0"><code id="code-claude-ai">export CLAVIS_PUBLIC_URL="https://clavis.example.org"
+clavis serve</code></pre>
+                </div>
+              </li>
+              <li>In Claude, open <strong>Customize</strong>, then <strong>Connectors</strong>, choose <strong>Add</strong> and <strong>Add custom connector</strong>, and paste the server URL.
+                <div class="code">
+                  <div class="code-head"><span>Server URL</span><button class="copy-btn" type="button" data-copy="code-claude-ai-url">Copy</button></div>
+                  <pre tabindex="0"><code id="code-claude-ai-url">https://clavis.example.org/mcp</code></pre>
+                </div>
+              </li>
+              <li>Claude opens the Clavis consent page. Enter the approval PIN from the terminal where <code>clavis serve</code> is running and choose <strong>Approve</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt" tabindex="0">
+            <h3>ChatGPT</h3>
+            <ol>
+              <li>Serve the gateway on a public HTTPS origin, as for any web client.
+                <div class="code">
+                  <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="code-chatgpt">Copy</button></div>
+                  <pre tabindex="0"><code id="code-chatgpt">export CLAVIS_PUBLIC_URL="https://clavis.example.org"
+clavis serve</code></pre>
+                </div>
+              </li>
+              <li>In ChatGPT, choose <strong>Add custom MCP server</strong>, enter the server URL including <code>/mcp</code>, and pick <strong>OAuth</strong> as the authentication.
+                <div class="code">
+                  <div class="code-head"><span>Server URL</span><button class="copy-btn" type="button" data-copy="code-chatgpt-url">Copy</button></div>
+                  <pre tabindex="0"><code id="code-chatgpt-url">https://clavis.example.org/mcp</code></pre>
+                </div>
+              </li>
+              <li>Approve the connection on the Clavis consent page with the PIN from your terminal.</li>
+            </ol>
+            <p class="note">ChatGPT has renamed this menu between releases. If you do not see the option, search its settings for custom MCP servers.</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-grok" aria-labelledby="tab-grok" tabindex="0">
+            <h3>Grok</h3>
+            <ol>
+              <li>Serve the gateway on a public HTTPS origin. Grok reaches custom connectors from xAI's cloud, while Grok CLI, GrokBot and GrokBuild connect locally via <code>clavis init</code>.
+                <div class="code">
+                  <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="code-grok">Copy</button></div>
+                  <pre tabindex="0"><code id="code-grok">export CLAVIS_PUBLIC_URL="https://clavis.example.org"
+clavis serve</code></pre>
+                </div>
+              </li>
+              <li>Open <code>grok.com/connectors</code>, choose <strong>New Connector</strong>, then <strong>Custom</strong>, and paste the server URL.
+                <div class="code">
+                  <div class="code-head"><span>Server URL</span><button class="copy-btn" type="button" data-copy="code-grok-url">Copy</button></div>
+                  <pre tabindex="0"><code id="code-grok-url">https://clavis.example.org/mcp</code></pre>
+                </div>
+              </li>
+              <li>Sign in when Grok redirects you to the Clavis consent page, using the PIN from your terminal.</li>
+            </ol>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-muse" aria-labelledby="tab-muse" tabindex="0">
+            <h3>Meta Muse</h3>
+            <ol>
+              <li>Serve the gateway on a public HTTPS origin. Muse runs in Meta's cloud and cannot reach <code>127.0.0.1</code> on your machine.
+                <div class="code">
+                  <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="code-muse">Copy</button></div>
+                  <pre tabindex="0"><code id="code-muse">export CLAVIS_PUBLIC_URL="https://clavis.example.org"
+clavis serve</code></pre>
+                </div>
+              </li>
+              <li>Add a custom connector in Muse and give it the Streamable HTTP server URL. Reuse <code>Mcp-Session-Id</code> across turns to activate <code>[IN_SESSION]</code> delta compression.
+                <div class="code">
+                  <div class="code-head"><span>Server URL</span><button class="copy-btn" type="button" data-copy="code-muse-url">Copy</button></div>
+                  <pre tabindex="0"><code id="code-muse-url">https://clavis.example.org/mcp</code></pre>
+                </div>
+              </li>
+            </ol>
+            <p class="note">Clavis requires valid OAuth 2.1 bearer tokens on <code>/mcp</code> and exposes unauthenticated health probes on <code>/healthz</code> and <code>/readyz</code>.</p>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-claude-code" aria-labelledby="tab-claude-code" tabindex="0">
+            <h3>Claude Code</h3>
+            <ol>
+              <li>Start the gateway. It listens on <code>127.0.0.1:7625</code>, which needs no licence.
+                <div class="code">
+                  <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="code-cc-serve">Copy</button></div>
+                  <pre tabindex="0"><code id="code-cc-serve">clavis serve</code></pre>
+                </div>
+              </li>
+              <li>Add it as an HTTP server (or run <code>clavis init --clients claude-code</code> for stdio).
+                <div class="code">
+                  <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="code-cc-add">Copy</button></div>
+                  <pre tabindex="0"><code id="code-cc-add">claude mcp add --transport http clavis http://127.0.0.1:7625/mcp</code></pre>
+                </div>
+              </li>
+              <li>Inside Claude Code run <code>/mcp</code>, select <code>clavis</code> and authenticate. Approve in the browser with the PIN from the <code>clavis serve</code> terminal.</li>
+            </ol>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" tabindex="0">
+            <h3>Codex</h3>
+            <ol>
+              <li>With <code>clavis serve</code> running, register the server and sign in.
+                <div class="code">
+                  <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="code-codex">Copy</button></div>
+                  <pre tabindex="0"><code id="code-codex">codex mcp add clavis --url http://127.0.0.1:7625/mcp
+codex mcp login clavis</code></pre>
+                </div>
+              </li>
+              <li>Or declare it in <code>config.toml</code> and run the login command afterwards.
+                <div class="code">
+                  <div class="code-head"><span>config.toml</span><button class="copy-btn" type="button" data-copy="code-codex-toml">Copy</button></div>
+                  <pre tabindex="0"><code id="code-codex-toml">[mcp_servers.clavis]
+url = "http://127.0.0.1:7625/mcp"</code></pre>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-editors" aria-labelledby="tab-editors" tabindex="0">
+            <h3>Cursor, VS Code &amp; Antigravity</h3>
+            <ol>
+              <li>Cursor: add the server to <code>.cursor/mcp.json</code> in your project.
+                <div class="code">
+                  <div class="code-head"><span>.cursor/mcp.json</span><button class="copy-btn" type="button" data-copy="code-cursor">Copy</button></div>
+                  <pre tabindex="0"><code id="code-cursor">{
+  "mcpServers": {
+    "clavis": { "url": "http://127.0.0.1:7625/mcp" }
+  }
+}</code></pre>
+                </div>
+              </li>
+              <li>VS Code: add it to <code>.vscode/mcp.json</code>.
+                <div class="code">
+                  <div class="code-head"><span>.vscode/mcp.json</span><button class="copy-btn" type="button" data-copy="code-vscode">Copy</button></div>
+                  <pre tabindex="0"><code id="code-vscode">{
+  "servers": {
+    "clavis": { "type": "http", "url": "http://127.0.0.1:7625/mcp" }
+  }
+}</code></pre>
+                </div>
+              </li>
+              <li>Keep <code>clavis serve</code> running. The editor opens the consent page on first use; approve with the PIN.</li>
+            </ol>
+            <p class="note">All 22 local clients (including Roo Code, Kilo Code, Continue, OpenCode, Trae, Kiro, Amazon Q, JetBrains Junie and Augment Code): <code>clavis init --all-ais --windowless</code> merges Clavis into all detected client configs atomically and keeps timestamped backups. See the <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/CONNECTORS.md">Connectors Handbook</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks" aria-labelledby="bench-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="bench-title">Measured on our own v1.0.0 source, reproducible on yours</h2>
+          <p>The benchmark indexes the Clavis v1.0.0 package itself: <span data-bench="corpus.files" data-fmt="int">25</span> files, <span data-bench="corpus.raw_bytes" data-fmt="int">1,609,135</span> bytes, <span data-bench="corpus.raw_tokens" data-fmt="int">402,238</span> tokens, with <span data-bench="corpus.symbols" data-fmt="int">1,434</span> symbols and <span data-bench="corpus.references" data-fmt="int">17,666</span> references (<span data-bench="session_delta_multi_turn.graph_nodes" data-fmt="int">1,458</span> graph nodes and <span data-bench="session_delta_multi_turn.graph_edges" data-fmt="int">3,125</span> edges). It runs six recall questions, three multi-turn <code>Mcp-Session-Id</code> delta sessions, and eight symbol lookups using deterministic <code>ceil(characters / 4)</code> token accounting.</p>
+        </div>
+
+        <div class="explorer">
+          <form class="controls" aria-label="Choose a measured scenario">
+            <fieldset class="field">
+              <legend>Clavis tool</legend>
+              <div class="choice">
+                <label><input type="radio" name="ex-tool" value="recall" checked> Question (recall_project)</label>
+                <label><input type="radio" name="ex-tool" value="symbol"> Symbol lookup</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="ex-scenario">Measured scenario</label>
+              <select id="ex-scenario">
+                <option value="0">token budgeted recall ranking of symbols</option>
+              </select>
+            </div>
+            <fieldset class="field">
+              <legend>Compare against</legend>
+              <div class="choice">
+                <label><input type="radio" name="ex-base" value="files" checked> The files that hold the answer</label>
+                <label><input type="radio" name="ex-base" value="corpus"> The whole corpus</label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="bars">
+            <div class="bar-row bar-raw">
+              <div class="bar-label"><span id="ex-raw-label">Reading the 3 files that hold the answer</span><strong id="ex-raw-value">60,462 tokens</strong></div>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="ex-raw-bar"></div></div>
+            </div>
+            <div class="bar-row bar-clavis">
+              <div class="bar-label"><span id="ex-clavis-label">Clavis recall_project</span><strong id="ex-clavis-value">409 tokens</strong></div>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="ex-clavis-bar"></div></div>
+            </div>
+            <p class="verdict" id="ex-verdict" role="status"><strong>99.32% fewer tokens</strong> for this question: 60,462 down to 409.</p>
+          </div>
+        </div>
+
+        <div class="calc">
+          <h3>What that means for your token bill</h3>
+          <p class="note">An estimate from the measured means of the six recall questions. Multi-turn sessions save an extra <span data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</span> on follow-up turns (<span data-bench="session_delta_multi_turn.followup_mean_tokens" data-fmt="num">126.33</span> vs <span data-bench="session_delta_multi_turn.followup_mean_uncached_tokens" data-fmt="num">793.83</span> tokens).</p>
+          <div class="calc-grid">
+            <div class="field">
+              <label for="calc-calls">Questions per day</label>
+              <input type="number" id="calc-calls" inputmode="numeric" min="1" max="1000000" step="1" value="200" aria-describedby="calc-error">
+            </div>
+            <div class="field">
+              <label for="calc-price">Your input price, US dollars per million tokens</label>
+              <input type="number" id="calc-price" inputmode="decimal" min="0" max="1000" step="0.01" value="3" aria-describedby="calc-error">
+            </div>
+            <div>
+              <p class="field"><span class="error" id="calc-error" hidden></span></p>
+              <output id="calc-out" for="calc-calls calc-price" aria-live="polite">Turn on JavaScript to run the calculator.</output>
+            </div>
+          </div>
+        </div>
+
+        <details class="raw" id="ex-details" hidden>
+          <summary>All fourteen measured single-turn scenarios</summary>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="scenarios-caption">
+            <table class="stack-table scenarios">
+              <caption id="scenarios-caption">Raw read is the file or files that hold the answer. Recall budget: <span data-bench="recall_project.budget_tokens" data-fmt="int">500</span> tokens, mean used <span data-bench="recall_project.mean_tokens">477.5</span>.</caption>
+              <thead>
+                <tr><th scope="col">Scenario</th><th scope="col">Tool</th><th scope="col" class="num">Raw read</th><th scope="col" class="num">Through Clavis</th><th scope="col" class="num">Reduction</th></tr>
+              </thead>
+              <tbody id="ex-rows"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <p class="note">Symbol lookups use <span data-bench="symbol_lookup.mean_tokens" data-fmt="num">520</span> tokens on average: <span data-bench="symbol_lookup.token_cut_vs_containing_file_pct" data-fmt="pct">95.8%</span> fewer than reading the containing file and <span data-bench="symbol_lookup.token_cut_vs_full_corpus_pct" data-fmt="pct">99.87%</span> fewer than the whole corpus. All six recall answers and all three multi-turn sessions stayed strictly inside budget. Indexing took <span data-bench="timing_ms.index" data-fmt="ms">1285 ms</span>, the six recalls <span data-bench="timing_ms.recall_total" data-fmt="ms">17.2 ms</span> in total, the three 3-turn delta sessions <span data-bench="timing_ms.session_delta_multi_turn_total" data-fmt="ms">446 ms</span> and the eight lookups <span data-bench="timing_ms.symbol_lookup_total" data-fmt="ms">34.7 ms</span>; timings depend on hardware. Read the <a href="benchmarks/latest_results.json">raw results as JSON</a>, or reproduce them with <code>python benchmarks/run_benchmark.py</code>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="features-title">Sovereign architecture across 23 tools, resources &amp; prompts</h2>
+          <p>Every capability in Clavis MCP v1.0.0 runs locally on pure Python 3.11+ standard library modules (verified by <code>clavis sbom</code> in SPDX-2.3 format) without an account, a licence key or third-party packages. Explore the full <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/ARCHITECTURE_CATALOG.md">10-Category Architecture Catalog</a>.</p>
+        </div>
+        <ol class="layers">
+          <li>
+            <div>
+              <h3>Clavis Visibility-Scoped Property Graph &amp; 3-Way RRF Recall</h3>
+              <p>A polyglot SQLite WAL + FTS5 index across 20 languages paired with an 85%-slimmed lazy-disk visibility-scoped property graph and multi-turn session delta cache.</p>
+            </div>
+            <ul>
+              <li>Indexes Python, TypeScript, JavaScript, Rust, Go, Java, Kotlin, C, C++, C#, SQL, Swift, PHP, Ruby, Dart, Shell, PowerShell, Protobuf, GraphQL and Terraform/HCL.</li>
+              <li>Clavis 3-Way RRF Recall blends BM25 lexical scores, PageRank centrality and ACT-R recency, packed via L0/L1/L2 AST knapsack budgets.</li>
+              <li><code>Mcp-Session-Id</code> tracks symbol SHA-256 hashes per session, replacing unchanged bodies with compact <code>[IN_SESSION]</code> markers for an <span data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</span> repeat token reduction.</li>
+              <li><code>query_graph</code>, <code>get_node</code>, <code>impact_radius</code> (reverse-BFS up to 6 hops), <code>batch_context_pack</code> (16-step safe pipeline) plus 7 built-in MCP <code>resources</code>, 3 URI templates (<code>clavis://project/{project}/map</code>, <code>clavis://compliance/profile/{profile_id}</code>, <code>clavis://compliance/pack/{pack_type}</code>) and 6 turnkey <code>prompts</code> eliminate exploratory round-trips.</li>
+            </ul>
+          </li>
+          <li>
+            <div>
+              <h3>Clavis 3-Layer Recursive Unbake &amp; GDPR Firewall</h3>
+              <p>Bidirectional redaction across tool arguments, outputs, learnings and relay tunnels with bounded recursive decoding.</p>
+            </div>
+            <ul>
+              <li>Recursively unbakes up to 3 nested layers of Base64, Hex and URL percent-encoding (bounded to 64 KiB) so encoded tokens become <code>[REDACTED:ENCODED_&lt;KIND&gt;]</code>.</li>
+              <li>23 built-in detectors (+ 3 optional sector packs: <code>statlig</code>, <code>juridik</code>, <code>foretag</code>) validate payment cards, national IDs, SE VAT numbers and SINs with Luhn, IBANs with ISO 13616 mod-97, ISO 17442 LEIs with mod 97-10, and Swedish mobile/landline numbers cleanly.</li>
+              <li>Includes an SSRF-hardened HTTPS CKAN / DCAT-AP public open-data harvester (<code>gov_harvest_ckan</code>) emitting W3C PROV-O provenance.</li>
+            </ul>
+          </li>
+          <li>
+            <div>
+              <h3>4-AI Orchestration Hub &amp; Iron Wall Runner</h3>
+              <p>Delegate scrubbed prompts across your installed subscription CLIs and configured API keys from one sovereign hub.</p>
+            </div>
+            <ul>
+              <li><code>ai_engines</code>, <code>ai_delegate</code> and <code>ai_pipeline</code> (up to 16 steps) route tasks across Antigravity (<code>agy</code>), Claude Code, Codex, Grok CLI, Copilot CLI and direct HTTPS APIs.</li>
+              <li><code>clavis edge-proxy</code> and <code>clavis edge-worker</code> provide OAuth 2.1 WAN proxy and NAT-behind relay execution with strict Iron Wall enforcement.</li>
+              <li>Iron Wall <code>cli_run</code> and <code>cli_result</code> enforce <code>shell=False</code> argument vectors and disposable Git worktree review before changes land.</li>
+            </ul>
+          </li>
+          <li>
+            <div>
+              <h3>RFC 6962 Binary Merkle Audit &amp; SPDX-2.3 SBOM</h3>
+              <p>Cryptographic integrity for both your operational audit trail and the zero-dependency Python supply chain.</p>
+            </div>
+            <ul>
+              <li>Clavis RFC 6962 Merkle Ledger domain-separated SHA-256 binary Merkle tree (<code>0x00</code> leaf, <code>0x01</code> internal node) over zero-PII <code>audit.jsonl</code> entries with logarithmic inclusion proofs.</li>
+              <li><code>sbom_verify</code> and <code>clavis sbom</code> AST-audit every module against <code>sys.stdlib_module_names</code> and emit a verifiable <code>SPDX-2.3</code> document.</li>
+              <li><code>clavis tune</code> runs coordinate recall profile tuning and SHA-256 Read-Back pinning on <code>lessons.md</code>.</li>
+            </ul>
+          </li>
+          <li>
+            <div>
+              <h3>OAuth 2.1 + PKCE Gateway &amp; Edge Proxy</h3>
+              <p>A built-in authorization server, RFC 6455 tunnel client and loopback-forwarding edge proxy protect local and remote MCP endpoints.</p>
+            </div>
+            <ul>
+              <li>Dynamic client registration (RFC 7591), PKCE S256, 8-digit terminal PIN consent, rotating refresh tokens and <code>/healthz</code> + <code>/readyz</code> probes.</li>
+              <li><code>clavis relay</code> and <code>clavis edge-proxy</code> forward Streamable HTTP and SSE cleanly with bidirectional firewall scrubbing and strict scope enforcement.</li>
+            </ul>
+          </li>
+          <li>
+            <div>
+              <h3>Blue/Green Daemon Supervisor &amp; MEDIC Self-Healing</h3>
+              <p>Zero-downtime local lifecycle management with autonomic fault recovery and circuit breaking.</p>
+            </div>
+            <ul>
+              <li><code>clavis daemon</code> manages active (<code>:7625</code>) and staging (<code>:7626</code>) slots, verifying health before atomic cutover and supporting instant rollback.</li>
+              <li><code>clavis maintain --auto</code> runs <code>MedicEngine</code> and <code>SelfHealingWalDb</code> to quarantine and rebuild damaged SQLite WAL state within bounded retries.</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="note">Read how each control works in the <a href="security.html">Security &amp; GDPR Trust Center</a> and the <a href="compliance.html">EU &amp; Sweden Compliance Trust Center</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="compare-title">How Clavis compares across architecture classes</h2>
+          <p>Point tools typically cover one slice of the stack while requiring heavy external runtimes or cloud uploads. Clavis unifies the sovereign gateway, visibility-scoped property graph, 3-layer recursive unbake firewall, 4-AI Hub, Git-worktree runner and RFC 6962 Merkle audit ledger inside one zero-dependency Python stdlib process.</p>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="matrix-caption">
+          <table class="stack-table matrix">
+            <caption id="matrix-caption">Architectural comparison of Clavis MCP v1.0.0 against common single-purpose developer context approaches.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">Clavis MCP v1.0</th>
+                <th scope="col">Raw File Reads</th>
+                <th scope="col">LSP Wrappers</th>
+                <th scope="col">Cloud Memory Layers</th>
+                <th scope="col">Terminal MCPs</th>
+                <th scope="col">Enterprise Code Search</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Symbol-level code graph &amp; session delta</th>
+                <td class="us"><span class="cell cell-yes"><span>Built in<small>20 languages, Clavis 3-Way RRF, <span data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</span> delta cut</small></span></span></td>
+                <td><span class="cell cell-no"><span>None<small>Sends whole files</small></span></span></td>
+                <td><span class="cell cell-part"><span>Partial<small>No session delta budget</small></span></span></td>
+                <td><span class="cell cell-no"><span>Out of scope<small>Memory layer only</small></span></span></td>
+                <td><span class="cell cell-no"><span>Out of scope<small>Files and terminal</small></span></span></td>
+                <td><span class="cell cell-yes"><span>Built in<small>Remote search cluster</small></span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Memory shared across AI clients</th>
+                <td class="us"><span class="cell cell-yes"><span>Built in<small>SHA-256 file-pinned learnings &amp; ADRs</small></span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-part"><span>Partial<small>Unpinned notes</small></span></span></td>
+                <td><span class="cell cell-yes"><span>Built in<small>Cloud vector store</small></span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">OAuth 2.1 sign-in &amp; RFC 6962 Merkle audit</th>
+                <td class="us"><span class="cell cell-yes"><span>Built in<small>PKCE, owner CLI approval, Merkle proofs</small></span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-no"><span>Vendor cloud logs</span></span></td>
+                <td><span class="cell cell-part"><span>Partial<small>No Merkle ledger</small></span></span></td>
+                <td><span class="cell cell-yes"><span>Built in<small>Enterprise plans</small></span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">4-AI Hub &amp; Git-worktree CLI runner</th>
+                <td class="us"><span class="cell cell-yes"><span>Built in<small>Worktree isolation + 4-AI CLI routing</small></span></span></td>
+                <td><span class="cell cell-no"><span>Out of scope</span></span></td>
+                <td><span class="cell cell-part"><span>Partial<small>No worktree isolation</small></span></span></td>
+                <td><span class="cell cell-no"><span>Out of scope</span></span></td>
+                <td><span class="cell cell-part"><span>Partial<small>Direct shell execution</small></span></span></td>
+                <td><span class="cell cell-no"><span>Out of scope</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">3-layer Unbake GDPR &amp; secret firewall</th>
+                <td class="us"><span class="cell cell-yes"><span>Built in<small>Base64/Hex/URL unbake, Luhn &amp; mod-97</small></span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+                <td><span class="cell cell-no"><span>None</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Licence &amp; runtime dependencies</th>
+                <td class="us">Sovereign Dual 1.0 · 0 deps (SPDX-2.3)</td>
+                <td>Built into host IDE</td>
+                <td>External language-server binaries</td>
+                <td>Hosted SaaS or vector DB stack</td>
+                <td>Node/Python third-party packages</td>
+                <td>Commercial multi-service cluster</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="pricing-title">Sovereign &amp; Commercial Dual License</h2>
+          <p>Local single-workstation loopback evaluation (<code>community-eval</code>) runs without a key. Commercial production, WAN/edge/relay exposure, multi-node federation, and EU/Swedish regulated sector compliance packs require a signed RFC 8032 Ed25519 <code>CLV1</code> license issued directly by <code>BiscuitMandatory</code>.</p>
+        </div>
+        <div class="plans">
+          <article class="plan" aria-labelledby="plan-free">
+            <h3 id="plan-free">Community Evaluation</h3>
+            <p class="plan-price">$0</p>
+            <p class="plan-for">Non-commercial single-workstation loopback (<code>127.0.0.1</code> / <code>stdio</code>) evaluation.</p>
+            <ul>
+              <li>20-language Clavis 3-Way RRF code graph with <span data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</span> <code>[IN_SESSION]</code> repeat token savings</li>
+              <li>Clavis 3-Layer Recursive Unbake GDPR firewall, Clavis RFC 6962 Merkle Ledger and SPDX-2.3 / CycloneDX 1.6 SBOMs</li>
+              <li>22-client local setup (<code>clavis init --windowless</code>, <code>clavis export-rules</code>)</li>
+              <li>No account or key required for non-commercial local evaluation</li>
+            </ul>
+            <a class="btn btn-primary" href="docs.html#quickstart">Evaluate locally</a>
+          </article>
+          <article class="plan" aria-labelledby="plan-pro">
+            <h3 id="plan-pro">Commercial Pro</h3>
+            <p class="plan-price">Ed25519</p>
+            <p class="plan-for">Commercial production, WAN gateway/edge/relay, and multi-node federation.</p>
+            <ul>
+              <li>Non-loopback gateway binds, <code>CLAVIS_PUBLIC_URL</code>, edge proxy/worker, and relay tunnels</li>
+              <li>Cross-node Dual-PC memory synchronization and remote peer AI delegation</li>
+              <li>Offline RFC 8032 Ed25519 certificate verification (<code>clavis license install</code> / <code>verify</code>)</li>
+            </ul>
+            <a class="btn btn-ghost" href="docs.html#licence">Licensing details</a>
+          </article>
+          <article class="plan" aria-labelledby="plan-gov">
+            <h3 id="plan-gov">Enterprise &amp; Public Sector</h3>
+            <p class="plan-price">Ed25519</p>
+            <p class="plan-for">Regulated EU &amp; Swedish governance, legal Chinese Walls, and archive sealing.</p>
+            <ul>
+              <li>All Commercial Pro rights plus 4 sector compliance profiles (<code>compliance_policy.json</code>)</li>
+              <li>All 10 statutory assurance packs (GDPR, EU AI Act FRIA, OSL/eSam, NIS2/CRA, VRGA, BFL, LOU)</li>
+              <li>Public-sector <code>gov_harvest_ckan</code> and Ed25519-sealed RA-FS / Bokföringslagen archive bundles</li>
+            </ul>
+            <a class="btn btn-ghost" href="compliance.html">Compliance Trust Center</a>
+          </article>
+        </div>
+        <p class="note">Voluntary support: <a href="https://paypal.me/BiscuitMandatory" rel="noopener noreferrer">PayPal</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="community-title">Sovereign &amp; verifiable by design</h2>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Zero-Dependency SPDX-2.3</h3>
+            <p>Every module in <code>src/clavis_mcp</code> uses the Python 3.11+ standard library exclusively. Run <code>clavis sbom</code> at any time to verify zero third-party runtime imports and emit SHA-256 file checksums.</p>
+          </div>
+          <div>
+            <h3>MCP Registry</h3>
+            <p>Published for the Official MCP Registry under <code>io.github.BiscuitMandatory/clavis-mcp</code> with Streamable HTTP, legacy SSE and windowless local stdio support across AI coding clients.</p>
+            <p class="status-badge">Release: v1.0.0 Sovereign</p>
+          </div>
+          <div>
+            <h3>Voluntary support</h3>
+            <p>Licensing inquiries follow our <a href="security.html#report">private advisory path</a>. Voluntary support uses <a href="https://paypal.me/BiscuitMandatory" rel="noopener noreferrer">PayPal</a>.</p>
+          </div>
+        </div>
+        <div class="next">
+          <h3>What ships in v1.0.0 Sovereign</h3>
+          <ul>
+            <li>23 native MCP tools + MCP <code>resources</code> &amp; <code>prompts</code> across a 20-language Clavis Visibility-Scoped Property Graph, <code>[IN_SESSION]</code> delta caching (<span data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</span> repeat token cut) and 16-step <code>batch_context_pack</code>.</li>
+            <li>22 turnkey local AI client integrations via <code>clavis init</code> (including Antigravity, Claude Code, Codex, Grok CLI/GrokBot/GrokBuild, Cursor, VS Code, Roo Code, Kilo Code, Continue, OpenCode, Trae, Kiro, Amazon Q, JetBrains Junie and Augment Code) plus <code>clavis connect</code> and <code>clavis export-rules</code>.</li>
+            <li>Clavis 3-Layer Recursive Unbake firewall, Clavis RFC 6962 Merkle Ledger audit proofs, Dual-PC HMAC memory sync, SSRF-hardened CKAN harvester and SPDX-2.3 SBOM verification.</li>
+            <li>4-AI orchestration hub, Blue/Green daemon supervisor and MEDIC autonomic self-healing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>&copy; 2026 BiscuitMandatory. All Rights Reserved. Licensed under <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> (<a href="https://github.com/BiscuitMandatory/clavis/blob/main/LICENSE">LICENSE</a> &amp; <a href="https://github.com/BiscuitMandatory/clavis/blob/main/NOTICE">NOTICE</a>).</p>
+      <ul>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="https://pypi.org/project/clavis-mcp/">PyPI</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="visually-hidden" id="live" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

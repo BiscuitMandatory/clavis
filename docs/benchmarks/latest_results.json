@@ -1,0 +1,395 @@
+{
+  "benchmark": "clavis-token-savings",
+  "clavis_version": "1.0.0",
+  "corpus": {
+    "files": 25,
+    "raw_bytes": 1609135,
+    "raw_tokens": 402238,
+    "references": 17666,
+    "symbols": 1434
+  },
+  "recall_project": {
+    "all_within_budget": true,
+    "budget_tokens": 500,
+    "mean_tokens": 477.5,
+    "scenarios": [
+      {
+        "cut_vs_full_corpus_pct": 99.89,
+        "cut_vs_hit_files_pct": 99.63,
+        "hit_files": 4,
+        "hit_files_tokens": 122350,
+        "hits": 9,
+        "query": "token budgeted recall ranking of symbols",
+        "recall_tokens": 458,
+        "within_budget": true
+      },
+      {
+        "cut_vs_full_corpus_pct": 99.88,
+        "cut_vs_hit_files_pct": 99.61,
+        "hit_files": 3,
+        "hit_files_tokens": 124671,
+        "hits": 12,
+        "query": "oauth pkce authorization code exchange",
+        "recall_tokens": 490,
+        "within_budget": true
+      },
+      {
+        "cut_vs_full_corpus_pct": 99.88,
+        "cut_vs_hit_files_pct": 99.62,
+        "hit_files": 4,
+        "hit_files_tokens": 123615,
+        "hits": 10,
+        "query": "scrub secrets and personal data",
+        "recall_tokens": 464,
+        "within_budget": true
+      },
+      {
+        "cut_vs_full_corpus_pct": 99.88,
+        "cut_vs_hit_files_pct": 99.63,
+        "hit_files": 4,
+        "hit_files_tokens": 134273,
+        "hits": 11,
+        "query": "git worktree apply and discard",
+        "recall_tokens": 492,
+        "within_budget": true
+      },
+      {
+        "cut_vs_full_corpus_pct": 99.88,
+        "cut_vs_hit_files_pct": 99.64,
+        "hit_files": 5,
+        "hit_files_tokens": 131825,
+        "hits": 9,
+        "query": "firewall pii scrubbing merkle audit",
+        "recall_tokens": 472,
+        "within_budget": true
+      },
+      {
+        "cut_vs_full_corpus_pct": 99.88,
+        "cut_vs_hit_files_pct": 99.75,
+        "hit_files": 7,
+        "hit_files_tokens": 194536,
+        "hits": 10,
+        "query": "stale learning detection by file hash",
+        "recall_tokens": 489,
+        "within_budget": true
+      }
+    ],
+    "token_cut_vs_full_corpus_pct": 99.88,
+    "token_cut_vs_hit_files_pct": 99.65
+  },
+  "session_delta_multi_turn": {
+    "all_within_budget": true,
+    "budget_tokens": 800,
+    "engine": "ClavisPropertyGraph.rrf_recall + SessionDeltaCache + L0/L1/L2_knapsack",
+    "followup_mean_tokens": 126.33,
+    "followup_mean_uncached_tokens": 793.83,
+    "followup_token_cut_vs_full_corpus_pct": 99.97,
+    "followup_token_cut_vs_turn1_pct": 83.95,
+    "graph_edges": 3125,
+    "graph_nodes": 1458,
+    "in_session_markers_verified": true,
+    "repeat_token_cut_turn2_pct": 84.34,
+    "repeat_token_cut_turn3_pct": 83.85,
+    "repeat_token_cut_vs_uncached_pct": 84.1,
+    "sessions": [
+      {
+        "mcp_session_id": "mcp-session-govtech-unbake",
+        "session_tokens_with_delta": 1130,
+        "session_tokens_without_delta": 2391,
+        "session_total_cut_pct": 52.74,
+        "turns": [
+          {
+            "cut_vs_full_corpus_pct": 99.8,
+            "cut_vs_turn1_pct": 0.0,
+            "delta_hits": 0,
+            "hits": 13,
+            "in_session_marker_present": false,
+            "query": "scrub_text_gov_grade unbake_text scrub_obj_gov_grade",
+            "repeat_cut_vs_uncached_pct": 1.38,
+            "tier_counts": {
+              "IN_SESSION": 0,
+              "L0": 6,
+              "L1": 4,
+              "L2": 3
+            },
+            "tokens": 786,
+            "turn": 1,
+            "uncached_tokens": 797,
+            "within_budget": true
+          },
+          {
+            "cut_vs_full_corpus_pct": 99.96,
+            "cut_vs_turn1_pct": 78.12,
+            "delta_hits": 11,
+            "hits": 13,
+            "in_session_marker_present": true,
+            "query": "unbake_text scrub_text_gov_grade scrub_obj_gov_grade",
+            "repeat_cut_vs_uncached_pct": 78.42,
+            "tier_counts": {
+              "IN_SESSION": 11,
+              "L0": 2,
+              "L1": 0,
+              "L2": 0
+            },
+            "tokens": 172,
+            "turn": 2,
+            "uncached_tokens": 797,
+            "within_budget": true
+          },
+          {
+            "cut_vs_full_corpus_pct": 99.96,
+            "cut_vs_turn1_pct": 78.12,
+            "delta_hits": 11,
+            "hits": 13,
+            "in_session_marker_present": true,
+            "query": "scrub_obj_gov_grade scrub_text_gov_grade unbake_text",
+            "repeat_cut_vs_uncached_pct": 78.42,
+            "tier_counts": {
+              "IN_SESSION": 11,
+              "L0": 2,
+              "L1": 0,
+              "L2": 0
+            },
+            "tokens": 172,
+            "turn": 3,
+            "uncached_tokens": 797,
+            "within_budget": true
+          }
+        ]
+      },
+      {
+        "mcp_session_id": "mcp-session-merkle-wal",
+        "session_tokens_with_delta": 1011,
+        "session_tokens_without_delta": 2385,
+        "session_total_cut_pct": 57.61,
+        "turns": [
+          {
+            "cut_vs_full_corpus_pct": 99.8,
+            "cut_vs_turn1_pct": 0.0,
+            "delta_hits": 0,
+            "hits": 14,
+            "in_session_marker_present": false,
+            "query": "SelfHealingWalDb verify_integrity_or_heal compute_merkle_root prove_inclusion",
+            "repeat_cut_vs_uncached_pct": 1.38,
+            "tier_counts": {
+              "IN_SESSION": 0,
+              "L0": 7,
+              "L1": 4,
+              "L2": 3
+            },
+            "tokens": 789,
+            "turn": 1,
+            "uncached_tokens": 800,
+            "within_budget": true
+          },
+          {
+            "cut_vs_full_corpus_pct": 99.97,
+            "cut_vs_turn1_pct": 86.69,
+            "delta_hits": 7,
+            "hits": 7,
+            "in_session_marker_present": true,
+            "query": "verify_integrity_or_heal SelfHealingWalDb prove_inclusion compute_merkle_root",
+            "repeat_cut_vs_uncached_pct": 86.73,
+            "tier_counts": {
+              "IN_SESSION": 7,
+              "L0": 0,
+              "L1": 0,
+              "L2": 0
+            },
+            "tokens": 105,
+            "turn": 2,
+            "uncached_tokens": 791,
+            "within_budget": true
+          },
+          {
+            "cut_vs_full_corpus_pct": 99.97,
+            "cut_vs_turn1_pct": 85.17,
+            "delta_hits": 8,
+            "hits": 8,
+            "in_session_marker_present": true,
+            "query": "prove_inclusion compute_merkle_root SelfHealingWalDb verify_integrity_or_heal",
+            "repeat_cut_vs_uncached_pct": 85.26,
+            "tier_counts": {
+              "IN_SESSION": 8,
+              "L0": 0,
+              "L1": 0,
+              "L2": 0
+            },
+            "tokens": 117,
+            "turn": 3,
+            "uncached_tokens": 794,
+            "within_budget": true
+          }
+        ]
+      },
+      {
+        "mcp_session_id": "mcp-session-clavis-rrf",
+        "session_tokens_with_delta": 978,
+        "session_tokens_without_delta": 2376,
+        "session_total_cut_pct": 58.84,
+        "turns": [
+          {
+            "cut_vs_full_corpus_pct": 99.8,
+            "cut_vs_turn1_pct": 0.0,
+            "delta_hits": 0,
+            "hits": 7,
+            "in_session_marker_present": false,
+            "query": "ClavisPropertyGraph rrf_recall pack_knapsack_ast SessionDeltaCache",
+            "repeat_cut_vs_uncached_pct": 0.76,
+            "tier_counts": {
+              "IN_SESSION": 0,
+              "L0": 2,
+              "L1": 4,
+              "L2": 1
+            },
+            "tokens": 786,
+            "turn": 1,
+            "uncached_tokens": 792,
+            "within_budget": true
+          },
+          {
+            "cut_vs_full_corpus_pct": 99.98,
+            "cut_vs_turn1_pct": 87.79,
+            "delta_hits": 5,
+            "hits": 7,
+            "in_session_marker_present": true,
+            "query": "rrf_recall ClavisPropertyGraph SessionDeltaCache pack_knapsack_ast",
+            "repeat_cut_vs_uncached_pct": 87.88,
+            "tier_counts": {
+              "IN_SESSION": 5,
+              "L0": 2,
+              "L1": 0,
+              "L2": 0
+            },
+            "tokens": 96,
+            "turn": 2,
+            "uncached_tokens": 792,
+            "within_budget": true
+          },
+          {
+            "cut_vs_full_corpus_pct": 99.98,
+            "cut_vs_turn1_pct": 87.79,
+            "delta_hits": 5,
+            "hits": 7,
+            "in_session_marker_present": true,
+            "query": "pack_knapsack_ast rrf_recall ClavisPropertyGraph SessionDeltaCache",
+            "repeat_cut_vs_uncached_pct": 87.88,
+            "tier_counts": {
+              "IN_SESSION": 5,
+              "L0": 2,
+              "L1": 0,
+              "L2": 0
+            },
+            "tokens": 96,
+            "turn": 3,
+            "uncached_tokens": 792,
+            "within_budget": true
+          }
+        ]
+      }
+    ],
+    "three_turn_session_cut_pct": 56.39,
+    "total_three_turn_tokens_with_delta": 3119,
+    "total_three_turn_tokens_without_delta": 7152,
+    "turn1_mean_tokens": 787.0,
+    "turn2_mean_tokens": 124.33,
+    "turn3_mean_tokens": 128.33,
+    "turns_per_session": 3
+  },
+  "symbol_lookup": {
+    "mean_tokens": 520.0,
+    "scenarios": [
+      {
+        "containing_file_tokens": 10872,
+        "cut_vs_containing_file_pct": 88.57,
+        "cut_vs_full_corpus_pct": 99.69,
+        "get_symbol_body_tokens": 759,
+        "lookup_tokens": 1243,
+        "path": "audit.py",
+        "query_symbols_tokens": 484,
+        "symbol": "AuditLedger.append"
+      },
+      {
+        "containing_file_tokens": 52791,
+        "cut_vs_containing_file_pct": 98.78,
+        "cut_vs_full_corpus_pct": 99.84,
+        "get_symbol_body_tokens": 278,
+        "lookup_tokens": 643,
+        "path": "code_index.py",
+        "query_symbols_tokens": 365,
+        "symbol": "_parse_structural.add"
+      },
+      {
+        "containing_file_tokens": 11667,
+        "cut_vs_containing_file_pct": 96.63,
+        "cut_vs_full_corpus_pct": 99.9,
+        "get_symbol_body_tokens": 84,
+        "lookup_tokens": 393,
+        "path": "edge_oauth.py",
+        "query_symbols_tokens": 309,
+        "symbol": "OAuthError"
+      },
+      {
+        "containing_file_tokens": 5008,
+        "cut_vs_containing_file_pct": 90.06,
+        "cut_vs_full_corpus_pct": 99.88,
+        "get_symbol_body_tokens": 188,
+        "lookup_tokens": 498,
+        "path": "adapters.py",
+        "query_symbols_tokens": 310,
+        "symbol": "JsonRpcStdioClient.close"
+      },
+      {
+        "containing_file_tokens": 43400,
+        "cut_vs_containing_file_pct": 98.93,
+        "cut_vs_full_corpus_pct": 99.88,
+        "get_symbol_body_tokens": 153,
+        "lookup_tokens": 463,
+        "path": "govtech_core.py",
+        "query_symbols_tokens": 310,
+        "symbol": "SelfHealingWalDb.close"
+      },
+      {
+        "containing_file_tokens": 19773,
+        "cut_vs_containing_file_pct": 97.66,
+        "cut_vs_full_corpus_pct": 99.89,
+        "get_symbol_body_tokens": 152,
+        "lookup_tokens": 462,
+        "path": "relay_client.py",
+        "query_symbols_tokens": 310,
+        "symbol": "WebSocketConnection.close"
+      },
+      {
+        "containing_file_tokens": 52791,
+        "cut_vs_containing_file_pct": 99.78,
+        "cut_vs_full_corpus_pct": 99.97,
+        "get_symbol_body_tokens": 52,
+        "lookup_tokens": 114,
+        "path": "code_index.py",
+        "query_symbols_tokens": 62,
+        "symbol": "ParsedSymbol"
+      },
+      {
+        "containing_file_tokens": 8597,
+        "cut_vs_containing_file_pct": 96.0,
+        "cut_vs_full_corpus_pct": 99.91,
+        "get_symbol_body_tokens": 249,
+        "lookup_tokens": 344,
+        "path": "security.py",
+        "query_symbols_tokens": 95,
+        "symbol": "ensure_private_dir"
+      }
+    ],
+    "token_cut_vs_containing_file_pct": 95.8,
+    "token_cut_vs_full_corpus_pct": 99.87
+  },
+  "target": "clavis_mcp",
+  "timing_ms": {
+    "graph_ingest": 2515.1,
+    "index": 1285.0,
+    "recall_total": 17.2,
+    "session_delta_multi_turn_total": 446.0,
+    "symbol_lookup_total": 34.7
+  },
+  "token_estimator": "ceil(characters / 4)"
+}

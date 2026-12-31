@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://biscuitmandatory.github.io/clavis/sitemap.xml

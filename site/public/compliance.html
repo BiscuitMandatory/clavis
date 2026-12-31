@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>EU &amp; Sweden Regulatory Compliance Trust Center | Clavis MCP v1.0.0</title>
+  <meta name="description" content="Clavis MCP v1.0.0 EU and Sweden regulatory compliance reference: EU AI Act (FRIA Art. 27), GDPR (RoPA Art. 30, DPIA Art. 35), NIS2, Cyber Resilience Act (SPDX-2.3 + CycloneDX 1.6 + VEX/SSVC), DORA, eIDAS 2.0 RFC 8032 Ed25519 seals, OSL/eSam, Dataskyddslagen, Sakerhetsskyddslagen physical air-gap boundary, Advokatsamfundet VRGA Chinese Walls, Bokforingslagen and DIGG Offentlig kod.">
+  <link rel="canonical" href="https://biscuitmandatory.github.io/clavis/compliance.html">
+  <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#06090f" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Clavis MCP">
+  <meta property="og:title" content="Clavis MCP v1.0.0 EU &amp; Sweden Compliance Trust Center">
+  <meta property="og:description" content="4 sector governance profiles, 10 zero-PII evidence packs, 23 built-in detectors + 3 sector packs, dual SPDX-2.3 and CycloneDX 1.6 SBOMs, and RFC 8032 Ed25519 archive bundles.">
+  <meta property="og:url" content="https://biscuitmandatory.github.io/clavis/compliance.html">
+  <meta property="og:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="clavis-icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+  <script type="module" src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Clavis MCP v1.0.0 EU and Sweden Regulatory Compliance Trust Center",
+    "description": "Technical governance mapping across the EU AI Act, GDPR, NIS2, Cyber Resilience Act (SPDX-2.3 and CycloneDX 1.6), DORA, eIDAS 2.0 RFC 8032 Ed25519 seals, and Swedish national law.",
+    "url": "https://biscuitmandatory.github.io/clavis/compliance.html",
+    "image": "https://biscuitmandatory.github.io/clavis/og-card.svg",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "isAccessibleForFree": true,
+    "inLanguage": ["en", "sv"],
+    "author": { "@type": "Person", "name": "BiscuitMandatory" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">Clavis MCP</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#benchmarks">Benchmarks</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+          <li><a href="index.html#pricing">Support</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="compliance.html" aria-current="page">Compliance</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" hidden aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="star-link" href="https://pypi.org/project/clavis-mcp/" aria-label="Clavis MCP on PyPI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+          <span>PyPI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>EU &amp; Sweden compliance trust center</h1>
+        <p class="lede">Deterministic technical safeguards, dual zero-dependency SBOMs, Chinese Wall matter isolation, offline air-gap enforcement and cryptographic evidence packs for European and Swedish public-sector, legal, enterprise and high-security teams.</p>
+      </div>
+    </div>
+
+    <div class="wrap doc-layout">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ul>
+          <li><a href="#overview">Governance posture</a></li>
+          <li><a href="#eu-regulations">EU regulatory matrix</a></li>
+          <li><a href="#sweden-law">Swedish national law</a></li>
+          <li><a href="#profiles">4 sector playbooks</a></li>
+          <li><a href="#detectors">23 detectors &amp; sector packs</a></li>
+          <li><a href="#packs">10 compliance packs</a></li>
+          <li><a href="#policy">Policy schema &amp; env</a></li>
+          <li><a href="#cli-mcp">MCP surface &amp; CLI</a></li>
+        </ul>
+      </nav>
+
+      <div class="prose">
+        <section id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Sovereign governance posture &amp; shared responsibility</h2>
+          <p>Clavis MCP v1.0.0 runs entirely on the Python 3.11+ standard library with zero third-party runtime dependencies under <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> (<code>Copyright 2026 BiscuitMandatory</code>). The built-in compliance engine (<code>compliance.py</code>, <code>firewall.py</code>, <code>security.py</code> and <code>audit.py</code>) gives regulated organisations verifiable local control over what AI coding and analysis clients can read, store and execute:</p>
+          <ul>
+            <li><strong>Dual AST-verified SBOMs:</strong> Emits both <code>SPDX-2.3</code> (<code>clavis sbom</code>) and Cyber Resilience Act <code>CycloneDX 1.6</code> with embedded VEX and CISA SSVC metadata (<code>clavis compliance sbom-cyclonedx</code>), proving zero third-party imports.</li>
+            <li><strong>23 built-in detectors + 3 sector packs:</strong> Combines checksum-validated credentials, financial identifiers, ISO 17442 <code>LEI</code>, <code>SE_VAT_NUMBER</code>, <code>SE_PERSONNUMMER</code> (including coordination numbers) and <code>SE_PHONE</code> with optional <code>statlig</code>, <code>juridik</code> and <code>foretag</code> packs across 3 layers of recursive Base64, Hex and URL unbaking.</li>
+            <li><strong>Pure-stdlib RFC 8032 Ed25519 seals:</strong> <code>ed25519_public_key</code>, <code>ed25519_sign</code> and <code>ed25519_verify</code> seal compliance packs, SBOMs and RA-FS / Bokföringslagen archive bundles offline without C extensions.</li>
+            <li><strong>Full MCP governance triad:</strong> Exposes 23 native tools, 7 built-in MCP resources, 3 resource URI templates and 6 turnkey prompts under strict OAuth 2.1 PKCE S256 scope boundaries.</li>
+            <li><strong>Bilingual public-sector catalogue descriptor:</strong> Ships a bilingual (<code>en</code>, <span lang="sv"><code>sv</code></span>) <code>publiccode.yml</code> v0.4 manifest (<code>localisationReady: true</code>) aligned with DIGG <span lang="sv">Offentlig kod</span>.</li>
+          </ul>
+          <p class="callout"><strong>Shared legal responsibility:</strong> Clavis MCP provides deterministic technical controls and verifiable audit evidence, while statutory compliance always remains the responsibility of the deploying controller (<span lang="sv">personuppgiftsansvarig / verksamhetsutövare</span>), its DPO, CISO and legal counsel. Exhaustive references live in <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/EU_SWEDEN_COMPLIANCE.md">docs/EU_SWEDEN_COMPLIANCE.md</a> and <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/SECTOR_PLAYBOOKS.md">docs/SECTOR_PLAYBOOKS.md</a>.</p>
+        </section>
+
+        <section id="eu-regulations" aria-labelledby="eu-title">
+          <h2 id="eu-title">European Union regulatory matrix</h2>
+          <p>Each EU framework maps directly to deterministic runtime mechanisms and exportable evidence packs.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="eu-caption">
+            <table>
+              <caption id="eu-caption">Mapping of EU regulations to Clavis MCP v1.0.0 technical controls and evidence outputs.</caption>
+              <thead>
+                <tr><th scope="col">EU Framework</th><th scope="col">Articles Covered</th><th scope="col">Clavis MCP Safeguards &amp; Evidence</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">EU AI Act (<code>2024/1689</code>)</th>
+                  <td>Art. 4, 9–15, 19, 26, 27 (FRIA), 50</td>
+                  <td>Workspace AI-literacy rules (<code>clavis export-rules</code>), fail-closed Iron Wall risk controls, SHA-256 source-file staleness flags, automatic zero-PII RFC 6962 Merkle logging (<code>audit.jsonl</code>), human-in-the-loop Git <code>worktree</code> review and PIN consent, MEDIC WAL self-healing, plus <code>fria_ai_act_art27</code> and <code>ai_act_conformity</code> packs.</td>
+                </tr>
+                <tr>
+                  <th scope="row">GDPR (<code>2016/679</code>)</th>
+                  <td>Art. 5, 9, 15, 17, 20, 25, 28, 30 (RoPA), 32, 33–34 (72h), 35 (DPIA), Ch. V</td>
+                  <td>Token-budgeted minimisation (~500 tokens vs whole repos), Art. 9 special-category write-gate block, loopback-default Art. 25 posture, single-user <code>0700</code> / <code>*SID</code> ACLs, TLS 1.3 contexts, zero-PII Merkle ledger enabling Art. 17 erasure without breaking log hashes, 72h forensic timeline export (<code>clavis audit export --since</code>), and <code>ropa_gdpr_art30</code>, <code>dpia_gdpr_art35</code> &amp; <code>gdpr_art15_17_subject</code> packs.</td>
+                </tr>
+                <tr>
+                  <th scope="row">NIS2 Directive (<code>2022/2555</code>)</th>
+                  <td>Art. 21 &amp; Art. 23</td>
+                  <td>Zero third-party supply-chain surface, Blue/Green staging verification (<code>:7626</code> &rarr; <code>:7625</code>) with instant rollback, online SQLite backup scripts, OAuth 2.1 PKCE S256 rotating tokens, and 24h/72h/1m incident reporting evidence via <code>nis2_cra_cyber</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cyber Resilience Act (<code>2024/2847</code>)</th>
+                  <td>Annex I Part I &amp; II (SBOM, VEX, CVD)</td>
+                  <td>Dual machine-readable SBOMs in <code>SPDX-2.3</code> and <code>CycloneDX 1.6</code> verifying <code>zero_third_party_verified: true</code> over the Python AST, embedded VEX (<code>not_affected</code>) and CISA SSVC posture, secure-by-default loopback configuration, and coordinated private vulnerability disclosure (<a href="security.html#report">Security Policy</a>).</td>
+                </tr>
+                <tr>
+                  <th scope="row">DORA (<code>2022/2554</code>)</th>
+                  <td>Ch. II–V (Art. 5–30)</td>
+                  <td>Bounded 16-step pipelines and memory/body ceilings, <code>MedicEngine</code> resilience checks, zero transitive ICT Python dependencies for the Register of Information, and built-in ISO 17442 <code>LEI</code> checksum redaction (masked form <code>549300XXXXXXXXXXXX00</code>).</td>
+                </tr>
+                <tr>
+                  <th scope="row">eIDAS 2.0 (<code>2024/1183</code>)</th>
+                  <td>Advanced electronic seals &amp; integrity</td>
+                  <td>Pure-stdlib deterministic RFC 8032 Ed25519 key derivation, signing and verification (<code>ed25519_public_key</code>, <code>ed25519_sign</code>, <code>ed25519_verify</code>) sealing packs, SBOMs and archive bundles; external QTSP/QSCD counter-signing supported where statutory QES/QSeal is required.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Licensing &amp; Ed25519</th>
+                  <td><code>LicenseRef-Clavis-Sovereign-Dual-1.0</code></td>
+                  <td>Direct creator-signed RFC 8032 Ed25519 licensing (<code>enterprise-gov</code> / <code>sovereign-owner</code>), zero third-party dependency risk, and out-of-process JSON-RPC isolation for external adapters.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sweden-law" aria-labelledby="sweden-title">
+          <h2 id="sweden-title">Swedish national law &amp; public governance</h2>
+          <p>Clavis MCP includes first-class controls for Swedish constitutional public-access rules, statutory secrecy, bar-association Chinese Walls, accounting retention and public procurement.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="sweden-caption">
+            <table>
+              <caption id="sweden-caption">Swedish statutes and regulatory frameworks supported by Clavis MCP v1.0.0.</caption>
+              <thead>
+                <tr><th scope="col">Statute / Standard</th><th scope="col">Focus</th><th scope="col">Clavis MCP Control &amp; Pack</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span lang="sv">Dataskyddslagen</span> (<code>2018:218</code>) 3 kap. 10 &sect; &amp; IMY</th>
+                  <td>Strict protection of <span lang="sv">personnummer</span> &amp; <span lang="sv">samordningsnummer</span></td>
+                  <td>Luhn + coordination-number (<code>day + 60</code>) validator in <code>SE_PERSONNUMMER</code>, 3-Layer Unbake decoding, write-time shared-memory block, and IMY-aligned <code>dpia_gdpr_art35</code> pack.</td>
+                </tr>
+                <tr>
+                  <th scope="row">OSL (<code>2009:400</code>), TF 2 kap. &amp; eSam</th>
+                  <td>Statutory secrecy (<span lang="sv">röjande</span>), public records (<span lang="sv">allmänna handlingar</span>) &amp; cloud sovereignty</td>
+                  <td>On-premise loopback SQLite residency, <code>statlig</code> detector pack (<span lang="sv">diarienummer</span>, case IDs, OSL tags), visibility ceilings (<code>PUBLIC_G2C</code> / <code>INTERNAL_G2G</code>), zero-PII audit logs releasable without secret leakage, and <code>osl_esam_sovereignty</code> pack.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">Säkerhetsskyddslagen</span> (<code>2018:585</code> &amp; <code>2021:955</code>)</th>
+                  <td>Protective security &amp; offline enclaves</td>
+                  <td>Profile <code>sakerhetsskydd_airgap</code> (<code>CLAVIS_AIRGAP=1</code>) blocks non-loopback binds, relays, external HTTP adapters, CKAN network calls and cloud AI APIs while enabling all 23 detectors + all 3 sector packs (subject to the mandatory physical air-gap boundary below).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">Förvaltningslagen</span> (<code>2017:900</code>)</th>
+                  <td>Legal certainty (<span lang="sv">rättssäkerhet</span> &sect;&sect; 5–9, 27, 32)</td>
+                  <td>Exact file/line citations and SHA-256 hashes on recall snippets, mandatory human Git <code>worktree</code> approval before code changes apply, and Merkle-verifiable decision audit logs.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">Arkivlagen</span> (<code>1990:782</code>) &amp; RA-FS</th>
+                  <td>Long-term public electronic archives (<span lang="sv">RA-FS 2009:1 / 2009:2</span>)</td>
+                  <td>Open UTF-8 <code>JSON</code>, <code>JSONL</code>, <code>Markdown</code>, <code>SPDX-2.3</code> and <code>CycloneDX 1.6</code> formats bundled with <code>SHA256SUMS.txt</code>, Merkle proofs and Ed25519 seals via <code>clavis compliance archive-bundle</code> and <code>bfl_arkiv_rafs</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">Cybersäkerhetslagen</span> &amp; MSB</th>
+                  <td>Swedish NIS2 implementation &amp; CERT-SE reporting</td>
+                  <td>Systematic policy verification (<code>verify-policy</code>), OS ACL enforcement and 24h/72h/1m incident readiness metrics in <code>nis2_cra_cyber</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">Advokatsamfundet</span> VRGA &sect;&sect; 2.2, 3 &amp; RB 36:5</th>
+                  <td>Attorney confidentiality, privilege &amp; conflict Chinese Walls</td>
+                  <td>Profile <code>juridik_advokat</code> enforces <code>active_matter</code> (<code>CLAVIS_ACTIVE_MATTER</code>) partitioning across memory and audit tags, activates the <code>juridik</code> pack (<span lang="sv">målnummer</span>, client/matter codes, <code>K</code>-numbers) and emits <code>advokat_matter_isolation</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">Bokföringslagen</span> (<code>1999:1078</code>) 7 kap.</th>
+                  <td>7-year immutable accounting &amp; system documentation</td>
+                  <td>7-year retention floor in <code>foretag_enterprise</code>, built-in <code>SE_VAT_NUMBER</code> (masked <code>SE55XXXX-XXXX01</code>) &amp; <code>LEI</code>, <code>foretag</code> pack (<code>SIE4</code> / OCR / BAS), <code>business_private</code> namespace isolation and Ed25519-sealed <code>bfl_arkiv_rafs</code> bundles.</td>
+                </tr>
+                <tr>
+                  <th scope="row">FHL (<code>2018:558</code>)</th>
+                  <td>Trade secrets (<span lang="sv">rimliga åtgärder</span>, 2 &sect;)</td>
+                  <td>Single-user OS ACLs, OAuth 2.1 PKCE S256 consent, Iron Wall <code>forbidden_paths</code> / <code>protected_names</code>, token-budgeted snippet delivery and Merkle access logs demonstrating reasonable technical protection measures.</td>
+                </tr>
+                <tr>
+                  <th scope="row">LOU (<code>2016:1145</code>) &amp; DIGG <span lang="sv">Offentlig kod</span></th>
+                  <td>Vendor-neutral open-source public procurement</td>
+                  <td>Bilingual <code>publiccode.yml</code> v0.4 (<code>en</code>, <code>sv</code>), <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> commercial/public-sector licensing, zero third-party dependency risk, standard MCP JSON-RPC protocol and <code>lou_procurement</code> dossier.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">DOS-lagen</span> (<code>2018:1937</code>) &amp; Lag (<code>2023:254</code>)</th>
+                  <td>Digital accessibility (EN 301 549 / WCAG 2.1 &amp; 2.2 AA)</td>
+                  <td>Semantic landmarks, keyboard tablists and scrollable tables, &ge; 24&times;24 px targets, high-contrast light/dark themes, polite live announcements and zero-inline CSP verified by <code>site/verify.mjs</code> and headless browser checks.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="sv">Öppna data-lagen</span> (<code>2022:818</code>)</th>
+                  <td>Public open data &amp; High-Value Datasets (HVDi)</td>
+                  <td>IP-pinned SSRF-hardened HTTPS <code>gov_harvest_ckan</code> harvester (CKAN / DCAT-AP-SE) with firewall scrubbing and W3C PROV-O SHA-256 provenance.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="callout"><strong>Mandatory statutory air-gap boundary (<span lang="sv">Säkerhetsskyddslagen 2018:585 &amp; 2021:955</span>):</strong> Setting <code>CLAVIS_AIRGAP=1</code> or <code>sakerhetsskydd_airgap</code> enforces application-layer offline operation and full firewall scrubbing, <strong>but software controls alone never replace accredited physical air-gap isolation (<span lang="sv">fysiskt separerade system</span>), signals protection (RÖS/TEMPEST), Försvarsmakten (MUST) approved cryptographic systems, facility security or personnel vetting (<span lang="sv">säkerhetsprövning</span>)</strong> legally required when handling classified information (<span lang="sv">säkerhetsskyddsklassificerade uppgifter</span>).</p>
+        </section>
+
+        <section id="profiles" aria-labelledby="profiles-title">
+          <h2 id="profiles-title">4 sector governance profiles &amp; daily playbooks</h2>
+          <p>Select a sector profile to inspect its operational blueprint, neutralized threats and verification commands. Full playbooks live in <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/SECTOR_PLAYBOOKS.md">docs/SECTOR_PLAYBOOKS.md</a>.</p>
+
+          <div class="tabs">
+            <div class="tablist" role="tablist" aria-label="Regulatory sector profiles">
+              <button type="button" role="tab" id="ctab-statlig" aria-controls="cpanel-statlig" aria-selected="true">Public Sector</button>
+              <button type="button" role="tab" id="ctab-juridik" aria-controls="cpanel-juridik" aria-selected="false" tabindex="-1">Legal Chinese Walls</button>
+              <button type="button" role="tab" id="ctab-foretag" aria-controls="cpanel-foretag" aria-selected="false" tabindex="-1">Enterprise &amp; BFL</button>
+              <button type="button" role="tab" id="ctab-airgap" aria-controls="cpanel-airgap" aria-selected="false" tabindex="-1">Air-Gap High-Security</button>
+            </div>
+
+            <div class="tabpanel" role="tabpanel" id="cpanel-statlig" aria-labelledby="ctab-statlig" tabindex="0">
+              <h3><code>statlig_myndighet</code> — Agencies, municipalities &amp; regions</h3>
+              <ul>
+                <li><strong>Operated by:</strong> Agency architects, municipal IT teams, CISOs, DPOs and archivists.</li>
+                <li><strong>Daily controls:</strong> Enables the <code>statlig</code> detector pack alongside all 23 built-in detectors, enforces loopback residency (OSL / eSam), requires human <code>worktree</code> approval (<span lang="sv">Förvaltningslagen</span>) and retains zero-PII Merkle logs (&ge; 365 days) ready for <span lang="sv">allmän handling</span> disclosure and RA-FS archival export.</li>
+              </ul>
+              <div class="code">
+                <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="c-cmd-statlig">Copy</button></div>
+                <pre tabindex="0"><code id="c-cmd-statlig">export CLAVIS_COMPLIANCE_PROFILE=statlig_myndighet
+export CLAVIS_FIREWALL_PACKS=statlig
+clavis compliance verify-policy --profile statlig_myndighet --json
+clavis compliance assess --profile statlig_myndighet --json
+clavis compliance pack fria_ai_act_art27 --format markdown --out fria.md
+clavis compliance pack osl_esam_sovereignty --format markdown --out osl-esam.md
+clavis compliance archive-bundle --retention-years 10 --sign-key ./owner-keys/ed25519.seed.hex --out rafs-bundle.json</code></pre>
+              </div>
+            </div>
+
+            <div class="tabpanel" role="tabpanel" id="cpanel-juridik" aria-labelledby="ctab-juridik" tabindex="0" hidden>
+              <h3><code>juridik_advokat</code> — Law firms, courts &amp; deal rooms</h3>
+              <ul>
+                <li><strong>Operated by:</strong> Law-firm legal-tech teams, litigation/M&amp;A units, court IT specialists and corporate counsel under <span lang="sv">Advokatsamfundet</span> VRGA &sect;&sect; 2.2 &amp; 3 and RB 36:5.</li>
+                <li><strong>Daily controls:</strong> Requires an explicit <code>CLAVIS_ACTIVE_MATTER</code> (<code>active_matter</code>) identifier to enforce strict Chinese Wall isolation across shared memory and audit tags, activates the <code>juridik</code> pack (<span lang="sv">målnummer</span>, client/matter codes, <code>K</code>-numbers) and seals matter closeout proofs with RFC 8032 Ed25519.</li>
+              </ul>
+              <div class="code">
+                <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="c-cmd-juridik">Copy</button></div>
+                <pre tabindex="0"><code id="c-cmd-juridik">export CLAVIS_COMPLIANCE_PROFILE=juridik_advokat
+export CLAVIS_ACTIVE_MATTER=MATTER-2026-042
+export CLAVIS_FIREWALL_PACKS=juridik
+clavis compliance verify-policy --profile juridik_advokat --json
+clavis compliance assess --profile juridik_advokat --json
+clavis compliance pack advokat_matter_isolation --matter MATTER-2026-042 --out matter-isolation.json
+clavis compliance archive-bundle --retention-years 10 --sign-key ./owner-keys/ed25519.seed.hex --out matter-bundle.json</code></pre>
+              </div>
+            </div>
+
+            <div class="tabpanel" role="tabpanel" id="cpanel-foretag" aria-labelledby="ctab-foretag" tabindex="0" hidden>
+              <h3><code>foretag_enterprise</code> — Enterprises, accounting &amp; DORA entities</h3>
+              <ul>
+                <li><strong>Operated by:</strong> Product engineering teams (FHL <code>2018:558</code> trade secrets), ERP/accounting integrators (<span lang="sv">Bokföringslagen</span> 7 kap.) and DORA / CRA regulated ICT teams.</li>
+                <li><strong>Daily controls:</strong> Scrubs ISO 17442 <code>LEI</code>, <code>SE_VAT_NUMBER</code>, <code>IBAN</code>, giros, cards and <code>foretag</code> pack tokens (<code>SIE4</code>, OCR, BAS), isolates commercial compliance rules in <code>namespace="business_private"</code>, emits CycloneDX 1.6 + VEX SBOMs and seals 7-year accounting governance bundles.</li>
+              </ul>
+              <div class="code">
+                <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="c-cmd-foretag">Copy</button></div>
+                <pre tabindex="0"><code id="c-cmd-foretag">export CLAVIS_COMPLIANCE_PROFILE=foretag_enterprise
+export CLAVIS_FIREWALL_PACKS=foretag
+clavis compliance assess --profile foretag_enterprise --json
+clavis compliance sbom-cyclonedx src/clavis_mcp --output sbom.cdx.json --json
+clavis compliance pack bfl_arkiv_rafs --out bfl-7yr.json
+clavis compliance archive-bundle --retention-years 7 --sign-key ./owner-keys/ed25519.seed.hex --out enterprise-7yr-bundle.json</code></pre>
+              </div>
+            </div>
+
+            <div class="tabpanel" role="tabpanel" id="cpanel-airgap" aria-labelledby="ctab-airgap" tabindex="0" hidden>
+              <h3><code>sakerhetsskydd_airgap</code> — Offline high-security enclaves</h3>
+              <ul>
+                <li><strong>Operated by:</strong> Critical-infrastructure operators, sovereign R&amp;D enclaves and defence-adjacent offline networks.</li>
+                <li><strong>Daily controls:</strong> Forces <code>CLAVIS_AIRGAP=1</code> (refusing non-loopback binds, relays, external HTTP adapters, CKAN harvests and remote cloud AI APIs), activates all 23 built-in detectors + all 3 sector packs simultaneously and verifies offline Ed25519 seals. Always pair with accredited physical air-gapping where <span lang="sv">Säkerhetsskyddslagen</span> applies.</li>
+              </ul>
+              <div class="code">
+                <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="c-cmd-airgap">Copy</button></div>
+                <pre tabindex="0"><code id="c-cmd-airgap">export CLAVIS_COMPLIANCE_PROFILE=sakerhetsskydd_airgap
+export CLAVIS_AIRGAP=1
+export CLAVIS_FIREWALL_PACKS=statlig,juridik,foretag
+clavis compliance verify-policy --profile sakerhetsskydd_airgap --json
+clavis compliance assess --profile sakerhetsskydd_airgap --json
+clavis compliance sbom-cyclonedx src/clavis_mcp --output enclave-sbom.cdx.json --json
+clavis compliance archive-bundle --retention-years 10 --sign-key ./owner-keys/ed25519.seed.hex --out enclave-bundle.json</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="profiles-caption">
+            <table>
+              <caption id="profiles-caption">Summary of the 4 built-in regulatory profiles in <code>compliance.py</code>.</caption>
+              <thead>
+                <tr><th scope="col">Profile</th><th scope="col">Default Sector Packs</th><th scope="col">Network / Matter Invariant</th><th scope="col">Retention Baseline</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>statlig_myndighet</code></th><td><code>statlig</code></td><td>Loopback default; <code>INTERNAL_G2G</code> ceiling</td><td>Audit &ge; 365 days; RA-FS archive bundle</td></tr>
+                <tr><th scope="row"><code>juridik_advokat</code></th><td><code>juridik</code></td><td>Mandatory <code>active_matter</code> Chinese Wall</td><td>Per-matter sealed Merkle &amp; Ed25519 bundle</td></tr>
+                <tr><th scope="row"><code>foretag_enterprise</code></th><td><code>foretag</code></td><td><code>business_private</code> isolation + <code>LEI</code> / <code>SE_VAT_NUMBER</code></td><td>Accounting archive &ge; 7 years (BFL 7 kap.)</td></tr>
+                <tr><th scope="row"><code>sakerhetsskydd_airgap</code></th><td><code>statlig, juridik, foretag</code></td><td><code>airgap: true</code> mandatory; <code>127.0.0.1</code> / <code>stdio</code> only</td><td>Offline Ed25519-sealed Merkle &amp; dual SBOMs</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="detectors" aria-labelledby="detectors-title">
+          <h2 id="detectors-title">23 built-in detectors &amp; 3 optional sector packs</h2>
+          <p>Every detector runs across surface text and up to 3 recursive layers of Base64, URL-safe Base64, hexadecimal and URL percent-encoding within a 64 KiB cap.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="detectors-caption">
+            <table>
+              <caption id="detectors-caption">Complete firewall detector inventory in Clavis MCP v1.0.0.</caption>
+              <thead>
+                <tr><th scope="col">Group</th><th scope="col">Count</th><th scope="col">Detector Kinds &amp; Checksum Validators</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Credentials &amp; keys</th>
+                  <td>12</td>
+                  <td><code>PRIVATE_KEY</code>, <code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>GOOGLE_API_KEY</code>, <code>GITHUB_TOKEN</code>, <code>XAI_API_KEY</code>, <code>AWS_ACCESS_KEY_ID</code>, <code>SLACK_TOKEN</code>, <code>CLAVIS_TOKEN</code>, <code>CLAVIS_LICENSE_KEY</code>, <code>JWT</code>, <code>BEARER_TOKEN</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Financial &amp; corporate</th>
+                  <td>6</td>
+                  <td><code>IBAN</code> (ISO 13616 mod-97), <code>SE_BANKGIRO</code> (Luhn), <code>SE_PLUSGIRO</code> (Luhn), <code>PAYMENT_CARD</code> (Luhn), <code>LEI</code> (ISO 17442 20-char code with ISO/IEC 7064 mod 97-10, masked e.g. <code>549300XXXXXXXXXXXX00</code>), and <code>SE_VAT_NUMBER</code> (<code>SE</code> + Luhn 10-digit org number + <code>01</code>, masked e.g. <code>SE55XXXX-XXXX01</code>).</td>
+                </tr>
+                <tr>
+                  <th scope="row">Personal &amp; contact</th>
+                  <td>5</td>
+                  <td><code>SE_PERSONNUMMER</code> (10/12-digit personal &amp; coordination numbers <code>day + 60</code>, Luhn), <code>SE_ORG_NUMBER</code> (Luhn), <code>SE_PHONE</code> (Swedish mobile &amp; landline numbers), <code>CA_SIN</code> (Luhn) and <code>EMAIL</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sector pack: <code>statlig</code></th>
+                  <td>Optional</td>
+                  <td>Swedish public-sector diary/registration numbers (<span lang="sv">diarienummer</span>), administrative case references, property designations (<span lang="sv">fastighetsbeteckning</span>) and OSL classification headers.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sector pack: <code>juridik</code></th>
+                  <td>Optional</td>
+                  <td>Swedish court docket numbers (<span lang="sv">målnummer</span> across <code>T</code>, <code>B</code>, <code>Ö</code>, <code>FT</code>, <code>Ä</code>), law-firm client/matter codes, prosecution <code>K</code>-dockets and legal privilege headers.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sector pack: <code>foretag</code></th>
+                  <td>Optional</td>
+                  <td><code>SIE4</code> accounting voucher headers, Swedish OCR payment references, BAS ledger account tags and FHL trade-secret / board markers.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="packs" aria-labelledby="packs-title">
+          <h2 id="packs-title">10 zero-PII compliance evidence packs</h2>
+          <p>Generate individual packs in Markdown or JSON, or read them live through the MCP URI template <code>clavis://compliance/pack/{pack_type}</code>.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="packs-caption">
+            <table>
+              <caption id="packs-caption">All 10 built-in compliance evidence packs in <code>clavis compliance pack</code>.</caption>
+              <thead>
+                <tr><th scope="col">Pack ID</th><th scope="col">Legal Basis</th><th scope="col">Evidence Produced</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>ropa_gdpr_art30</code></th><td>GDPR Art. 30</td><td>Record of Processing Activities: local SQLite inventory, data categories, active detectors, retention rules and Art. 32 measures.</td></tr>
+                <tr><th scope="row"><code>dpia_gdpr_art35</code></th><td>GDPR Art. 35 &amp; IMY</td><td>Data Protection Impact Assessment: necessity/proportionality, 3-Layer Unbake threat matrix, memory hygiene gate and OS ACL verification.</td></tr>
+                <tr><th scope="row"><code>fria_ai_act_art27</code></th><td>EU AI Act Art. 27 &amp; 4</td><td>Fundamental Rights Impact Assessment: affected groups, human <code>worktree</code> &amp; PIN oversight, AI-literacy rules and Merkle logging proof.</td></tr>
+                <tr><th scope="row"><code>ai_act_conformity</code></th><td>EU AI Act Art. 9–15, 19, 26, 50</td><td>Technical documentation &amp; deployer conformity dossier covering risk controls, staleness governance, logs, MEDIC resilience and provenance.</td></tr>
+                <tr><th scope="row"><code>osl_esam_sovereignty</code></th><td>OSL <code>2009:400</code>, TF 2 kap., eSam</td><td>Secrecy &amp; cloud-sovereignty assessment: loopback/air-gap bind proof, outbound socket inventory and public-record log safety.</td></tr>
+                <tr><th scope="row"><code>nis2_cra_cyber</code></th><td>NIS2 Art. 21/23, MSB &amp; CRA</td><td>Dual <code>SPDX-2.3</code> + <code>CycloneDX 1.6</code> SBOM hashes, VEX / CISA SSVC zero-dependency attestation, backup readiness and incident metrics.</td></tr>
+                <tr><th scope="row"><code>advokat_matter_isolation</code></th><td>VRGA &sect;&sect; 2.2/3 &amp; RB 36:5</td><td>Legal Chinese Wall attestation: <code>active_matter</code> boundary check, <code>juridik</code> pack status, cross-matter memory isolation and Merkle digest.</td></tr>
+                <tr><th scope="row"><code>bfl_arkiv_rafs</code></th><td>BFL 7 kap. &amp; Arkivlagen / RA-FS</td><td>7-year accounting &amp; long-term archival verification: UTF-8 open formats, system documentation summary, SHA-256 manifest and Ed25519 seal metadata.</td></tr>
+                <tr><th scope="row"><code>lou_procurement</code></th><td>LOU <code>2016:1145</code>, DIGG &amp; DOS-lagen</td><td>Public procurement dossier: bilingual <code>publiccode.yml</code> v0.4, <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> licensing terms, zero third-party dependency lock-in and WCAG 2.1/2.2 AA summary.</td></tr>
+                <tr><th scope="row"><code>gdpr_art15_17_subject</code></th><td>GDPR Art. 15, 17 &amp; 20</td><td>Data-subject access, portability and erasure receipt verifying open exports and zero-PII preservation in the Merkle audit trail.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="policy" aria-labelledby="policy-title">
+          <h2 id="policy-title">Declarative policy schema (<code>compliance_policy.json</code>)</h2>
+          <p>Place <code>compliance_policy.json</code> inside <code>CLAVIS_HOME</code> (single-user <code>0600</code> / <code>*SID</code> ACL). Unknown keys, type mismatches, raw personal data or violated profile rules fail closed during <code>clavis compliance verify-policy</code>.</p>
+          <div class="code">
+            <div class="code-head"><span>compliance_policy.json (synthetic masked example)</span><button class="copy-btn" type="button" data-copy="c-policy-json">Copy</button></div>
+            <pre tabindex="0"><code id="c-policy-json">{
+  "schema_version": 1,
+  "profile_id": "statlig_myndighet",
+  "organization_name": "Exempelmyndigheten",
+  "system_name": "Clavis MCP Deployment",
+  "air_gap_enforced": false,
+  "allow_external_ckan": true,
+  "allow_http_adapters": false,
+  "allow_peer_mesh": false,
+  "allow_cloud_ai_https": false,
+  "require_worktree_for_writes": true,
+  "matter_isolation_required": false,
+  "active_matter": "",
+  "detector_packs": ["statlig"],
+  "default_retention_years": 10,
+  "job_retention_days": 30,
+  "max_visibility": "INTERNAL_G2G"
+}</code></pre>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="policy-env-caption">
+            <table>
+              <caption id="policy-env-caption">Compliance environment variables documented in <code>.env.example</code>.</caption>
+              <thead>
+                <tr><th scope="col">Variable</th><th scope="col">Values</th><th scope="col">Effect</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>CLAVIS_COMPLIANCE_PROFILE</code></th><td><code>statlig_myndighet</code>, <code>juridik_advokat</code>, <code>foretag_enterprise</code>, <code>sakerhetsskydd_airgap</code></td><td>Selects the active regulatory control baseline and required invariants.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_ACTIVE_MATTER</code></th><td>Matter ID (e.g. <code>MATTER-2026-042</code>)</td><td>Enforces Chinese Wall matter isolation across recall, shared learnings and audit metadata.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_AIRGAP</code></th><td><code>0</code> or <code>1</code></td><td>Blocks non-loopback binds, relays, external HTTP adapters, CKAN network calls and remote cloud AI APIs.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_FIREWALL_PACKS</code></th><td><code>statlig,juridik,foretag</code></td><td>Activates optional sector detector packs alongside the 23 built-in detectors.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="cli-mcp" aria-labelledby="cli-mcp-title">
+          <h2 id="cli-mcp-title">MCP compliance surface &amp; <code>clavis compliance</code> CLI</h2>
+          <p>Clavis MCP keeps its 23 native tools intact while serving 7 built-in MCP resources, 3 resource URI templates and 6 turnkey prompts under <code>clavis:read</code>:</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="mcp-surface-caption">
+            <table>
+              <caption id="mcp-surface-caption">7 built-in resources, 3 URI templates and 6 turnkey prompts advertised during MCP <code>initialize</code>.</caption>
+              <thead>
+                <tr><th scope="col">Kind</th><th scope="col">URI / Name</th><th scope="col">Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Resource (1/7)</th><td><code>clavis://status/health</code></td><td>SQLite WAL integrity, Merkle audit chain and runtime readiness JSON.</td></tr>
+                <tr><th scope="row">Resource (2/7)</th><td><code>clavis://projects</code></td><td>Indexed 20-language project catalog with file and symbol counts.</td></tr>
+                <tr><th scope="row">Resource (3/7)</th><td><code>clavis://memory/lessons</code></td><td>Shared engineering learnings and ADRs (<code>lessons.md</code>).</td></tr>
+                <tr><th scope="row">Resource (4/7)</th><td><code>clavis://compliance/sbom</code></td><td>Live AST-verified zero-dependency <code>SPDX-2.3</code> SBOM.</td></tr>
+                <tr><th scope="row">Resource (5/7)</th><td><code>clavis://compliance/sbom-cyclonedx</code></td><td>Live AST-verified zero-dependency <code>CycloneDX 1.6</code> SBOM with VEX &amp; CISA SSVC metadata.</td></tr>
+                <tr><th scope="row">Resource (6/7)</th><td><code>clavis://compliance/profiles</code></td><td>All 4 EU &amp; Swedish sector compliance profiles, statutory mappings and default runtime controls.</td></tr>
+                <tr><th scope="row">Resource (7/7)</th><td><code>clavis://compliance/posture</code></td><td>Live deterministic EU &amp; Swedish regulatory compliance posture.</td></tr>
+                <tr><th scope="row">Template (1/3)</th><td><code>clavis://project/{project}/map</code></td><td>Token-budgeted structural project map.</td></tr>
+                <tr><th scope="row">Template (2/3)</th><td><code>clavis://compliance/profile/{profile_id}</code></td><td>Normative control specification and policy template for any of the 4 sector profiles.</td></tr>
+                <tr><th scope="row">Template (3/3)</th><td><code>clavis://compliance/pack/{pack_type}</code></td><td>Live zero-PII compliance evidence pack for any of the 10 pack IDs.</td></tr>
+                <tr><th scope="row">Prompt (1/6)</th><td><code>clavis-onboard-project</code></td><td>Token-minimal architectural onboarding workflow.</td></tr>
+                <tr><th scope="row">Prompt (2/6)</th><td><code>clavis-blast-radius</code></td><td>Reverse-BFS caller and test impact analysis before modifying code.</td></tr>
+                <tr><th scope="row">Prompt (3/6)</th><td><code>clavis-compliance-audit</code></td><td>Merkle audit chain, SBOM and server health verification workflow.</td></tr>
+                <tr><th scope="row">Prompt (4/6)</th><td><code>clavis-swedish-public-sector-review</code></td><td>Guided Swedish OSL (<code>2009:400</code>) / eSam, <span lang="sv">Förvaltningslagen</span> and EU AI Act Art. 27 FRIA review.</td></tr>
+                <tr><th scope="row">Prompt (5/6)</th><td><code>clavis-legal-matter-review</code></td><td>Guided <span lang="sv">Advokatsamfundet</span> VRGA Chinese Wall <code>active_matter</code> review with Merkle proof verification.</td></tr>
+                <tr><th scope="row">Prompt (6/6)</th><td><code>clavis-incident-72h-readiness</code></td><td>Tamper-evident 72-hour incident readiness extraction for GDPR Art. 33 and NIS2 Art. 23.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Complete <code>clavis compliance</code> CLI workflow</h3>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="c-cli-all">Copy</button></div>
+            <pre tabindex="0"><code id="c-cli-all">clavis compliance profiles
+clavis compliance verify-policy --profile statlig_myndighet --write-template ~/.clavis/compliance_policy.json --json
+clavis compliance verify-policy --policy-file ~/.clavis/compliance_policy.json --json
+clavis compliance assess --profile statlig_myndighet --json
+clavis compliance pack fria_ai_act_art27 --format markdown --out fria-art27.md
+clavis compliance sbom-cyclonedx src/clavis_mcp --output sbom.cdx.json --json
+clavis compliance archive-bundle --retention-years 7 --sign-key ./owner-keys/ed25519.seed.hex --out archive-bundle.json</code></pre>
+          </div>
+          <p>Explore cryptographic implementation details in the <a href="security.html">Security &amp; GDPR Trust Center</a> and full CLI/connector documentation in <a href="docs.html">Docs</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>&copy; 2026 BiscuitMandatory. All Rights Reserved. Licensed under <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> (<a href="https://github.com/BiscuitMandatory/clavis/blob/main/LICENSE">LICENSE</a> &amp; <a href="https://github.com/BiscuitMandatory/clavis/blob/main/NOTICE">NOTICE</a>).</p>
+      <ul>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="compliance.html" aria-current="page">Compliance</a></li>
+        <li><a href="https://pypi.org/project/clavis-mcp/">PyPI</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="visually-hidden" id="live" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

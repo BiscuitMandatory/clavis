@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Security and GDPR trust center | Clavis MCP v1.0.0</title>
+  <meta name="description" content="How Clavis MCP 1.0.0 protects your workstation and data: Iron Wall argv and prompt validation, Git worktree isolation, Clavis 3-Layer Recursive Unbake GDPR firewall, SSRF-hardened CKAN harvester, Clavis RFC 6962 Merkle Ledger, SPDX-2.3 zero-dependency SBOM and MEDIC self-healing.">
+  <link rel="canonical" href="https://biscuitmandatory.github.io/clavis/security.html">
+  <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#06090f" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Clavis MCP">
+  <meta property="og:title" content="Clavis MCP v1.0.0 security and GDPR trust center">
+  <meta property="og:description" content="Iron Wall command validation, Git worktree isolation, Clavis 3-Layer Recursive Unbake GDPR firewall, Clavis RFC 6962 Merkle Ledger, SPDX-2.3 SBOM and MEDIC self-healing.">
+  <meta property="og:url" content="https://biscuitmandatory.github.io/clavis/security.html">
+  <meta property="og:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="clavis-icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">Clavis MCP</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#benchmarks">Benchmarks</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+          <li><a href="index.html#pricing">Support</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="compliance.html">Compliance</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" hidden aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="star-link" href="https://pypi.org/project/clavis-mcp/" aria-label="Clavis MCP on PyPI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+          <span>PyPI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Security and GDPR trust center</h1>
+        <p class="lede">Clavis gives AI agents governed access to your code and tools. This page documents every cryptographic, isolation and privacy control implemented in Clavis MCP version 1.0.0 Sovereign. For EU AI Act, GDPR, NIS2, CRA CycloneDX 1.6, DORA, eIDAS 2.0 and Swedish statutory mappings, visit the <a href="compliance.html">EU &amp; Sweden Compliance Trust Center</a>.</p>
+      </div>
+    </div>
+
+    <div class="wrap doc-layout">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ul>
+          <li><a href="#iron-wall">Iron Wall &amp; windowless launch</a></li>
+          <li><a href="#worktree">Git worktree isolation</a></li>
+          <li><a href="#firewall">Clavis 3-Layer Unbake firewall</a></li>
+          <li><a href="#keys">Key, WAL &amp; MEDIC state safety</a></li>
+          <li><a href="#gateway">Gateway, Visibility &amp; CKAN SSRF</a></li>
+          <li><a href="#relay">Cloud relay transport</a></li>
+          <li><a href="#audit">RFC 6962 Merkle audit ledger</a></li>
+          <li><a href="#licensing">SPDX-2.3 SBOM &amp; clean-room</a></li>
+          <li><a href="#privacy">Website privacy</a></li>
+          <li><a href="#report">Report a vulnerability</a></li>
+        </ul>
+      </nav>
+
+      <div class="prose">
+        <section id="iron-wall" aria-labelledby="iron-title">
+          <h2 id="iron-title">Iron Wall: path, prompt &amp; windowless process safety</h2>
+          <p>Before any CLI job or AI delegation starts, the Iron Wall validator inspects the executable, every argument, target paths and prompt text. Anything failing validation is rejected before process creation.</p>
+          <h3>Commands &amp; zero console popups</h3>
+          <ul>
+            <li>Child processes spawn from an explicit argument vector with <code>shell=False</code> — never through a shell interpreter.</li>
+            <li>On Windows, child processes use <code>CREATE_NO_WINDOW</code> (<code>0x08000000</code>), and <code>clavis init --windowless</code> binds sibling <code>pythonw.exe -u</code> so MCP stdio produces zero visible console windows.</li>
+            <li>Only allow-listed developer tools and registered AI CLIs (`agy`, `claude`, `codex`, `grok`, `copilot`) may run; shell hosts (`cmd`, `powershell`, `pwsh`, `sh`, `bash`, `zsh`, `wsl`, `wscript`, `mshta`, `rundll32`) and safety-bypass flags (`--dangerously-skip-permissions`, `--yolo`) are unconditionally denied.</li>
+          </ul>
+          <h3>Paths &amp; prompts</h3>
+          <ul>
+            <li>Path traversal, UNC paths, OS system directories, <code>CLAVIS_HOME</code> and credential files (<code>.env</code>, <code>*.pem</code>, <code>*.key</code>, SSH/AWS/GnuPG/Kube stores) are blocked while safe templates such as <code>.env.example</code> remain readable.</li>
+            <li>Prompts passed to <code>cli_run</code>, <code>ai_delegate</code> or <code>ai_pipeline</code> are scrubbed by the gov-grade firewall first and checked against destructive patterns (recursive root/home deletes, disk formatting, fork bombs, forced history rewrites and piped shell downloads).</li>
+          </ul>
+        </section>
+
+        <section id="worktree" aria-labelledby="worktree-title">
+          <h2 id="worktree-title">Git worktree isolation</h2>
+          <p>Code-modifying delegations stay isolated from your active branch until reviewed.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="modes-caption">
+            <table>
+              <caption id="modes-caption">Runner and 4-AI Hub execution modes.</caption>
+              <thead><tr><th scope="col">Mode</th><th scope="col">Where the command runs</th><th scope="col">Protection</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>worktree</code></th><td>Disposable <code>git worktree add -b clavis/&lt;job_id&gt;</code> checkout.</td><td>Working tree stays untouched until you explicitly call <code>apply</code> or <code>discard</code>.</td></tr>
+                <tr><th scope="row"><code>read_only</code></th><td>In place with pre/post SHA-256 snapshot verification.</td><td>Fails the job if any tracked or untracked file changed.</td></tr>
+                <tr><th scope="row"><code>direct</code></th><td>In place (creates a bounded <code>.zip</code> backup up to 25 MB outside Git).</td><td>Explicit opt-in only under <code>clavis:run</code>.</td></tr>
+                <tr><th scope="row"><code>auto</code></th><td>Selects <code>worktree</code> in Git repositories with a commit, otherwise <code>direct</code>.</td><td>Defaults to branch isolation whenever available.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="firewall" aria-labelledby="firewall-title">
+          <h2 id="firewall-title">Clavis 3-Layer Recursive Unbake &amp; GDPR firewall</h2>
+          <p>Every inbound tool argument, outbound tool result, stored learning, AI delegation prompt and relay tunnel payload passes through <code>scrub_obj_gov_grade</code> / <code>scrub_text_gov_grade</code>.</p>
+          <h3>Bounded recursive decoding (Unbake)</h3>
+          <ul>
+            <li>Attackers and noisy logs frequently wrap credentials in Base64, hexadecimal or URL percent-encoding. Clavis recursively decodes candidate tokens up to <strong>3 nested layers deep</strong> (for example <code>url &gt; base64 &gt; hex</code>) within a strict <strong>64 KiB</strong> input cap so oversized blobs cannot stall the event loop.</li>
+            <li>Whenever a decoded layer triggers any secret or PII detector, the entire outer encoded span is replaced with <code>[REDACTED:ENCODED_&lt;KIND&gt;]</code>.</li>
+          </ul>
+          <h3>23 checksum-validated detectors &amp; 3 optional sector packs</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="detect-caption">
+            <table>
+              <caption id="detect-caption">Built-in detectors and optional sector packs in version 1.0.0.</caption>
+              <thead><tr><th scope="col">Category</th><th scope="col">Detected</th><th scope="col">Validation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Credentials (12)</th><td>PEM private keys; Anthropic, OpenAI, Google, xAI, GitHub, AWS and Slack keys/tokens; JWTs; bearer tokens; Clavis tokens and <code>CLV1.</code> legacy keys.</td><td>Prefix, structure &amp; entropy format</td></tr>
+                <tr><th scope="row">Financial &amp; corporate (6)</th><td>Payment cards, IBANs, Swedish Bankgiro and Plusgiro numbers, ISO 17442 Legal Entity Identifiers (<code>LEI</code>, masked e.g. <code>549300XXXXXXXXXXXX00</code>) and Swedish VAT numbers (<code>SE_VAT_NUMBER</code>, masked e.g. <code>SE55XXXX-XXXX01</code>).</td><td>Luhn, ISO 13616 mod-97 &amp; ISO/IEC 7064 mod 97-10 checksums</td></tr>
+                <tr><th scope="row">Personal (5)</th><td>Swedish personal/coordination numbers, Swedish organisation numbers, Swedish mobile &amp; landline numbers (<code>SE_PHONE</code>), Canadian SINs and email addresses.</td><td>Luhn checksum, area-code &amp; RFC format</td></tr>
+                <tr><th scope="row">Sector packs (3 optional)</th><td><code>statlig</code> (Swedish agency <code>diarienummer</code>, property IDs, OSL markers), <code>juridik</code> (court <code>målnummer</code>, client/matter IDs, <code>K</code>-dockets) and <code>foretag</code> (<code>SIE4</code> vouchers, OCR references, BAS/FHL tags) via <code>CLAVIS_FIREWALL_PACKS</code>.</td><td>Domain grammar &amp; structured prefixes</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="keys" aria-labelledby="keys-title">
+          <h2 id="keys-title">Key storage, self-healing WAL &amp; Blue/Green supervision</h2>
+          <ul>
+            <li>Private directories and files under <code>CLAVIS_HOME</code> enforce mode <code>0700</code>/<code>0600</code> on POSIX and runtime SID-resolved single-user ACLs via <code>icacls</code> on Windows.</li>
+            <li>OAuth tokens are stored exclusively as salted SHA-256 digests and compared in constant time.</li>
+            <li><code>SelfHealingWalDb</code> and <code>MedicEngine</code> (<code>clavis maintain --auto</code>) verify SQLite WAL integrity, deduplicate transactional idempotency keys, quarantine corrupted database files safely and Trip a bounded circuit breaker (<code>MAX_MEDIC_RETRIES</code>) rather than looping indefinitely.</li>
+            <li><code>DaemonSupervisor</code> verifies staging slot <code>/healthz</code> and <code>/readyz</code> on port <code>7626</code> before cutting over active port <code>7625</code>, with instant <code>clavis daemon rollback</code>.</li>
+          </ul>
+        </section>
+
+        <section id="gateway" aria-labelledby="gateway-title">
+          <h2 id="gateway-title">Gateway hardening, Clavis visibility &amp; CKAN SSRF defence</h2>
+          <ul>
+            <li>Loopback <code>127.0.0.1:7625</code> bind by default, strict <code>Host</code> and <code>Origin</code> validation, PKCE <code>S256</code> mandatory, terminal PIN or local owner CLI consent and 4 MiB body ceiling.</li>
+            <li><code>ClavisPropertyGraph</code> enforces monotonic visibility-tier filtering (<code>PUBLIC_G2C</code> by default) across an 85%-slimmed lazy-disk 20-language property graph during <code>recall_project</code>, <code>query_graph</code>, <code>get_node</code> and <code>impact_radius</code>, while <code>batch_context_pack</code> caps read-only pipelines to 16 steps and <code>POST /internal/peer/memory-sync</code> authenticates Dual-PC learning sync with HMAC-SHA256 + replay nonces.</li>
+            <li><code>gov_harvest_ckan</code> enforces HTTPS-only public endpoints, resolves DNS before connecting, blocks loopback, link-local, RFC 1918 private, CGNAT, multicast and cloud-metadata IPv4/IPv6 ranges (SSRF protection), refuses redirects and stamps W3C PROV-O SHA-256 provenance on harvested metadata.</li>
+          </ul>
+        </section>
+
+        <section id="relay" aria-labelledby="relay-title">
+          <h2 id="relay-title">Cloud relay transport security</h2>
+          <p><code>clavis relay</code> opens an outbound-only RFC 6455 WebSocket over TLS with SNI and certificate verification:</p>
+          <ul>
+            <li>Registration requires HTTPS (except local loopback tests), refuses HTTP redirects and scrubs licence keys and tunnel tokens from any error output.</li>
+            <li><code>make_loopback_forwarder</code> forwards strictly to a loopback HTTP gateway (<code>MAX_RELAY_BYTES = 1,048,576</code>, <code>MAX_FRAME_CHARS = 1,500,000</code>), allow-listing only MCP headers including <code>Mcp-Session-Id</code>.</li>
+            <li>Payloads are scrubbed bidirectionally by default unless <code>--no-scrub</code> is passed.</li>
+          </ul>
+        </section>
+
+        <section id="audit" aria-labelledby="audit-title">
+          <h2 id="audit-title">RFC 6962 binary Merkle audit ledger</h2>
+          <p>In v1.0.0, <code>audit.py</code> combines a linear SHA-256 hash chain with a Clavis RFC 6962 domain-separated binary Merkle tree over <code>audit.jsonl</code>:</p>
+          <ul>
+            <li>Leaf hashes compute <code>SHA-256(0x00 || canonical_entry_bytes)</code> and internal nodes compute <code>SHA-256(0x01 || left || right)</code>, preventing second-preimage leaf/node confusion.</li>
+            <li><code>AuditLedger.prove_inclusion(seq)</code> and <code>AuditLedger.verify_inclusion(bundle)</code> produce and verify logarithmic inclusion proofs against <code>merkle_root</code> without exposing other entries.</li>
+            <li>Zero PII is ever written: client IDs are salted <code>cid_*</code> digests and redactions record detector kind counts only.</li>
+            <li><code>clavis audit --verify</code> checks both the sequential chain and the Merkle root; <code>clavis audit export</code> maps supporting evidence to GDPR Articles 5, 25, 30 and 32, ISO/IEC 27001:2022 Annex A 8.12, 8.15, 8.16 and 8.24, and EU AI Act Articles 12, 14 and 19.</li>
+          </ul>
+        </section>
+
+        <section id="licensing" aria-labelledby="licensing-title">
+          <h2 id="licensing-title">SPDX-2.3 &amp; CycloneDX 1.6 SBOMs, RFC 8032 Ed25519 &amp; clean-room dual-track release</h2>
+          <ul>
+            <li>The entire runtime is pure Python 3.11+ standard library owned exclusively by <code>BiscuitMandatory</code> under <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> (see <a href="https://github.com/BiscuitMandatory/clavis/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/BiscuitMandatory/clavis/blob/main/NOTICE">NOTICE</a>). Offline RFC 8032 Ed25519 verification (<code>ed25519_public_key</code>, <code>ed25519_sign</code>, <code>ed25519_verify</code>, <code>verify_owner_certificate</code>) pins issuer trust to the creator public key and enforces <code>community-eval</code>, <code>commercial-pro</code>, <code>enterprise-gov</code>, and <code>sovereign-owner</code> boundaries across 23 native MCP tools, 7 built-in resources, 3 URI templates and 6 prompts.</li>
+            <li><code>sbom_verify</code> / <code>clavis sbom</code> and <code>clavis compliance sbom-cyclonedx</code> parse every Python file with <code>ast</code>, verify every import against <code>sys.stdlib_module_names</code>, hash every source file with SHA-256 and emit standards-compliant <code>SPDX-2.3</code> and <code>CycloneDX 1.6</code> (+ VEX &amp; CISA SSVC) SBOMs (<code>zero_third_party_verified: true</code>).</li>
+            <li><code>scripts/export_public_clavis.py</code> publishes only this source-free public documentation portal and GitHub Pages trust center (zero Python source files), keeping all runtime code, tests, and scripts inside the private creator repository. Full architecture and compliance details live in <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/ARCHITECTURE_CATALOG.md">docs/ARCHITECTURE_CATALOG.md</a> and the <a href="compliance.html">Compliance Trust Center</a>.</li>
+            <li>Optional user-defined external tools communicate strictly across an out-of-process JSON-RPC boundary.</li>
+          </ul>
+        </section>
+
+        <section id="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Website privacy</h2>
+          <ul>
+            <li>This website enforces a strict Content-Security-Policy (`default-src 'none'; script-src 'self'; style-src 'self'`), sets zero cookies, loads zero third-party scripts or fonts and collects zero personal data.</li>
+            <li>Voluntary project support uses <a href="https://paypal.me/BiscuitMandatory" rel="noopener noreferrer">PayPal</a> only. The site itself does not process payments.</li>
+          </ul>
+        </section>
+
+        <section id="report" aria-labelledby="report-title">
+          <h2 id="report-title">Report a vulnerability</h2>
+          <p>Please report security vulnerabilities privately rather than in public issues. Use the GitHub private security advisory form on the repository.</p>
+          <p><a class="btn btn-ghost" href="https://github.com/BiscuitMandatory/clavis/security/advisories/new" rel="noopener noreferrer">Open Private Security Advisory</a></p>
+          <p>Include the Clavis version, operating system and minimal reproduction steps without real secrets or personal data.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>&copy; 2026 BiscuitMandatory. All Rights Reserved. Licensed under <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> (<a href="https://github.com/BiscuitMandatory/clavis/blob/main/LICENSE">LICENSE</a> &amp; <a href="https://github.com/BiscuitMandatory/clavis/blob/main/NOTICE">NOTICE</a>).</p>
+      <ul>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="security.html" aria-current="page">Security</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="https://pypi.org/project/clavis-mcp/">PyPI</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="visually-hidden" id="live" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

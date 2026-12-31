@@ -1,0 +1,64 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BiscuitMandatory/clavis-mcp",
+  "title": "Clavis MCP",
+  "description": "Local-first MCP gateway: token-budgeted code recall, shared memory, GDPR firewall, safe CLI runner.",
+  "version": "1.0.0",
+  "websiteUrl": "https://biscuitmandatory.github.io/clavis/",
+  "repository": {
+    "url": "https://github.com/BiscuitMandatory/clavis",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://biscuitmandatory.github.io/clavis/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "clavis-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:7625/mcp"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "CLAVIS_HOME",
+          "description": "Directory for all Clavis state (index, memory, OAuth state). Defaults to ~/.clavis.",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "CLAVIS_PIN",
+          "description": "Approval PIN for the OAuth consent page. Defaults to a random 8-digit PIN per start.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CLAVIS_ALLOWED_COMMANDS",
+          "description": "Comma-separated additions to the command allowlist of the CLI runner.",
+          "format": "string",
+          "isRequired": false
+        },
+        {
+          "name": "CLAVIS_FIREWALL_PATTERNS",
+          "description": "JSON object of extra redaction patterns, mapping a kind name to a regular expression.",
+          "format": "string",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

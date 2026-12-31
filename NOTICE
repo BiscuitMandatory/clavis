@@ -1,0 +1,30 @@
+Clavis MCP
+Copyright 2026 BiscuitMandatory. All Rights Reserved.
+
+Creator, Sole Copyright & Trademark Owner:
+  BiscuitMandatory (https://github.com/BiscuitMandatory)
+  - Public Portal & Docs: https://biscuitmandatory.github.io/clavis/
+  - Public Portal Repository: https://github.com/BiscuitMandatory/clavis
+  - MCP Registry Identifier: io.github.BiscuitMandatory/clavis-mcp
+
+License:
+Clavis MCP Sovereign & Commercial Dual License v1.0
+SPDX Identifier: LicenseRef-Clavis-Sovereign-Dual-1.0
+
+See LICENSE for full binding terms. Without an active RFC 8032 Ed25519 `CLV1.*`
+license certificate issued directly by BiscuitMandatory (issuer public key hex:
+eb6a43b8a2d39289b3b4a61a2d2fceea9c2e7106005b913d70177e82cf4e82ae), Clavis MCP
+is restricted to personal, non-commercial local loopback/stdio evaluation
+(`community-eval`). Commercial production, WAN/edge/relay deployment, multi-node
+federation, and regulated EU/Swedish compliance profiles, packs, and archive
+sealing require an active `commercial-pro`, `enterprise-gov`, or
+`sovereign-owner` Ed25519 license issued by BiscuitMandatory.
+
+Trademark Notice:
+"Clavis MCP", "Clavis Sovereign Context Suite", the Clavis MCP logos and visual
+marks, and "BiscuitMandatory" are exclusive trade names and trademarks of
+BiscuitMandatory.
+
+Zero Third-Party Runtime Dependencies:
+The Clavis MCP runtime package (src/clavis_mcp/) is implemented exclusively using
+the Python >= 3.11 standard library and bundles zero third-party runtime packages.

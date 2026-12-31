@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Documentation | Clavis MCP v1.0.0</title>
+  <meta name="description" content="Clavis MCP 1.0.0 documentation: quickstart, windowless setup for 22 local AI clients + OAuth 2.1 cloud connectors, 23 native MCP tools, MCP resources and prompts, 20-language Clavis 3-Way RRF session delta, 4-AI Hub, Blue/Green daemon, edge proxy/worker, Clavis RFC 6962 Merkle Ledger and SPDX-2.3 SBOM.">
+  <link rel="canonical" href="https://biscuitmandatory.github.io/clavis/docs.html">
+  <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#06090f" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Clavis MCP">
+  <meta property="og:title" content="Clavis MCP v1.0.0 documentation">
+  <meta property="og:description" content="Quickstart, client setup, 23 MCP tools, self-hosting, Docker, OAuth 2.1, relay, 4-AI Hub, Blue/Green daemon, edge proxy, Merkle audit ledger and SPDX-2.3 SBOM.">
+  <meta property="og:url" content="https://biscuitmandatory.github.io/clavis/docs.html">
+  <meta property="og:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://biscuitmandatory.github.io/clavis/og-card.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="clavis-icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32">Clavis MCP</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#benchmarks">Benchmarks</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+          <li><a href="index.html#pricing">Support</a></li>
+          <li><a href="docs.html" aria-current="page">Docs</a></li>
+          <li><a href="compliance.html">Compliance</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" hidden aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="star-link" href="https://pypi.org/project/clavis-mcp/" aria-label="Clavis MCP on PyPI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+          <span>PyPI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Documentation</h1>
+        <p class="lede">Install Clavis, index a 20-language codebase, start the sovereign gateway and connect all 22 local AI clients or cloud web connectors. Deep architectural, connector and regulatory references also live in <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/ARCHITECTURE_CATALOG.md">docs/ARCHITECTURE_CATALOG.md</a>, <a href="https://github.com/BiscuitMandatory/clavis/blob/main/docs/CONNECTORS.md">docs/CONNECTORS.md</a> and the <a href="compliance.html">EU &amp; Sweden Compliance Trust Center</a>.</p>
+      </div>
+    </div>
+
+    <div class="wrap doc-layout">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ul>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="#clients">Client setup</a></li>
+          <li><a href="#self-hosting">Self-hosting &amp; Blue/Green daemon</a></li>
+          <li><a href="#docker">Docker</a></li>
+          <li><a href="#oauth">OAuth 2.1 setup</a></li>
+          <li><a href="#relay">Cloud relay</a></li>
+          <li><a href="#cli">CLI &amp; 23 MCP tools</a></li>
+          <li><a href="#audit">Merkle audit &amp; SPDX-2.3 SBOM</a></li>
+          <li><a href="#adapters">Federation adapters</a></li>
+          <li><a href="#licence">Licence &amp; funding</a></li>
+        </ul>
+      </nav>
+
+      <div class="prose">
+        <section id="quickstart" aria-labelledby="quickstart-title">
+          <h2 id="quickstart-title">Quickstart</h2>
+          <p>Clavis needs Python 3.11 or later and zero third-party runtime dependencies.</p>
+          <ol>
+            <li>Register Clavis with detected AI clients. Add <code>--windowless</code> on Windows so stdio uses <code>pythonw.exe -u</code> with zero console windows.
+              <div class="code">
+                <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-init">Copy</button></div>
+                <pre tabindex="0"><code id="d-init">uvx clavis-mcp init --windowless</code></pre>
+              </div>
+            </li>
+            <li>Index the project you want agents to understand.
+              <div class="code">
+                <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-index">Copy</button></div>
+                <pre tabindex="0"><code id="d-index">clavis index .</code></pre>
+              </div>
+            </li>
+            <li>Start the gateway on <code>http://127.0.0.1:7625/mcp</code> (or run <code>clavis daemon start</code> for headless Blue/Green supervision).
+              <div class="code">
+                <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-serve">Copy</button></div>
+                <pre tabindex="0"><code id="d-serve">clavis serve</code></pre>
+              </div>
+            </li>
+            <li><a href="#clients">Connect a client</a> and approve HTTP OAuth sign-in with the terminal PIN.</li>
+          </ol>
+          <p class="callout">To install permanently, run <code>uv tool install clavis-mcp</code> or <code>pip install clavis-mcp</code>. <code>clavis</code>, <code>clavis-mcp</code> and <code>python -m clavis_mcp</code> invoke the same entry point. All local state lives in <code>~/.clavis</code> (override with <code>CLAVIS_HOME</code>).</p>
+        </section>
+
+        <section id="clients" aria-labelledby="clients-title">
+          <h2 id="clients-title">Client setup</h2>
+          <p><code>clavis init</code> configures Clavis as a local stdio MCP server (or Streamable HTTP when <code>--http-url</code> is passed) across supported AI coding clients. Existing JSON, JSONC, BOM-prefixed and TOML configuration files are merged atomically, preserving all other MCP servers and keeping a timestamped <code>.clavis-backup-</code> copy.</p>
+
+          <h3>One command for 22 local AI clients</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="init-caption">
+            <table>
+              <caption id="init-caption">All 22 local AI clients configured by <code>clavis init</code> in version 1.0.0.</caption>
+              <thead><tr><th scope="col"><code>--clients</code> key</th><th scope="col">Client</th><th scope="col">Configuration file</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>antigravity</code></th><td>Antigravity</td><td><code>~/.gemini/config/mcp_config.json</code> (plus <code>--workspace &lt;dir&gt;</code> for <code>.agents/mcp_config.json</code>)</td></tr>
+                <tr><th scope="row"><code>claude-code</code></th><td>Claude Code</td><td><code>~/.claude.json</code> (or <code>$CLAUDE_CONFIG_DIR/.claude.json</code>)</td></tr>
+                <tr><th scope="row"><code>claude-desktop</code></th><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> in the Claude app config directory</td></tr>
+                <tr><th scope="row"><code>codex</code></th><td>Codex</td><td><code>~/.codex/config.toml</code> (or <code>$CODEX_HOME/config.toml</code>)</td></tr>
+                <tr><th scope="row"><code>grok</code></th><td>Grok CLI</td><td><code>~/.grok/config.toml</code> (or <code>$GROK_HOME/config.toml</code>)</td></tr>
+                <tr><th scope="row"><code>grokbot</code></th><td>GrokBot</td><td><code>~/.grokbot/mcp_config.json</code> (or <code>$GROKBOT_HOME/mcp_config.json</code>)</td></tr>
+                <tr><th scope="row"><code>grokbuild</code></th><td>GrokBuild</td><td><code>~/.grokbuild/mcp_config.json</code> (or <code>$GROKBUILD_HOME/mcp_config.json</code>)</td></tr>
+                <tr><th scope="row"><code>copilot</code></th><td>Copilot CLI</td><td><code>~/.copilot/mcp-config.json</code> (or <code>$COPILOT_HOME/mcp-config.json</code>)</td></tr>
+                <tr><th scope="row"><code>cursor</code></th><td>Cursor</td><td><code>~/.cursor/mcp.json</code></td></tr>
+                <tr><th scope="row"><code>vscode</code></th><td>VS Code</td><td><code>mcp.json</code> in the VS Code user settings directory</td></tr>
+                <tr><th scope="row"><code>windsurf</code></th><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code></td></tr>
+                <tr><th scope="row"><code>zed</code></th><td>Zed</td><td>Zed <code>settings.json</code> under <code>context_servers</code></td></tr>
+                <tr><th scope="row"><code>cline</code></th><td>Cline</td><td><code>cline_mcp_settings.json</code> in Cline's VS Code globalStorage directory</td></tr>
+                <tr><th scope="row"><code>roo-code</code></th><td>Roo Code</td><td><code>mcp_settings.json</code> in Roo Code's VS Code globalStorage directory</td></tr>
+                <tr><th scope="row"><code>kilo-code</code></th><td>Kilo Code</td><td><code>mcp_settings.json</code> in Kilo Code's VS Code globalStorage directory</td></tr>
+                <tr><th scope="row"><code>continue</code></th><td>Continue</td><td><code>~/.continue/mcpServers/clavis.json</code> (or <code>$CONTINUE_GLOBAL_DIR</code>)</td></tr>
+                <tr><th scope="row"><code>opencode</code></th><td>OpenCode</td><td><code>~/.config/opencode/opencode.json</code> under <code>mcp</code> (<code>local</code> or <code>remote</code>)</td></tr>
+                <tr><th scope="row"><code>trae</code></th><td>Trae</td><td><code>mcp.json</code> in Trae's user configuration directory</td></tr>
+                <tr><th scope="row"><code>kiro</code></th><td>Kiro</td><td><code>~/.kiro/settings/mcp.json</code></td></tr>
+                <tr><th scope="row"><code>amazon-q</code></th><td>Amazon Q</td><td><code>~/.aws/amazonq/mcp.json</code></td></tr>
+                <tr><th scope="row"><code>jetbrains</code></th><td>JetBrains Junie</td><td><code>~/.junie/mcp/mcp.json</code></td></tr>
+                <tr><th scope="row"><code>augment</code></th><td>Augment Code</td><td><code>~/.augment/settings.json</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Preview and register across all supported clients with windowless Windows stdio launch:</p>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-init-clients">Copy</button></div>
+            <pre tabindex="0"><code id="d-init-clients">clavis init --all-ais --windowless --dry-run
+clavis init --all-ais --windowless</code></pre>
+          </div>
+
+          <h3>Clients over Streamable HTTP</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="local-caption">
+            <table>
+              <caption id="local-caption">Connecting to <code>clavis serve</code> over HTTP (reuse <code>Mcp-Session-Id</code> for <span data-bench="session_delta_multi_turn.repeat_token_cut_vs_uncached_pct" data-fmt="pct">84.1%</span> repeat token savings).</caption>
+              <thead><tr><th scope="col">Client</th><th scope="col">How to add Clavis</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Claude Code</th><td><code>claude mcp add --transport http clavis http://127.0.0.1:7625/mcp</code>, then <code>/mcp</code> to authenticate.</td></tr>
+                <tr><th scope="row">Codex</th><td><code>codex mcp add clavis --url http://127.0.0.1:7625/mcp</code>, then <code>codex mcp login clavis</code>.</td></tr>
+                <tr><th scope="row">Cursor</th><td>In <code>.cursor/mcp.json</code>, add <code>"clavis": { "url": "http://127.0.0.1:7625/mcp" }</code> under <code>mcpServers</code>.</td></tr>
+                <tr><th scope="row">VS Code</th><td>In <code>.vscode/mcp.json</code>, add <code>"clavis": { "type": "http", "url": "http://127.0.0.1:7625/mcp" }</code> under <code>servers</code>.</td></tr>
+                <tr><th scope="row">Antigravity</th><td><code>clavis init --clients antigravity --http-url http://127.0.0.1:7625/mcp</code> writes <code>serverUrl</code> cleanly.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Clients in a vendor's cloud</h3>
+          <p>Set up the <a href="#relay">cloud relay</a> or your own HTTPS reverse proxy, then point the cloud connector at your public <code>/mcp</code> endpoint.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="web-caption">
+            <table>
+              <caption id="web-caption">Cloud AI connectors speaking OAuth 2.1 + PKCE Streamable HTTP.</caption>
+              <thead><tr><th scope="col">Client</th><th scope="col">Where to add the URL</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Claude.ai</th><td>Customize &rarr; Connectors &rarr; Add custom connector (<code>clavis connect --target claude-web</code>).</td></tr>
+                <tr><th scope="row">ChatGPT</th><td>Add custom MCP server with OAuth authentication (<code>clavis connect --target chatgpt</code>).</td></tr>
+                <tr><th scope="row">Grok</th><td><code>grok.com/connectors</code> &rarr; New Connector &rarr; Custom (<code>clavis connect --target grok-web</code>).</td></tr>
+                <tr><th scope="row">Meta Muse</th><td>Add custom Streamable HTTP connector with OAuth 2.1 bearer token and persistent <code>Mcp-Session-Id</code> (<code>clavis connect --target muse</code>).</td></tr>
+                <tr><th scope="row">Open WebUI &amp; LibreChat</th><td>Configure Streamable HTTP <code>/mcp</code> or stdio (<code>clavis connect --target open-webui</code> / <code>librechat</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>OAuth scopes</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="scope-caption">
+            <table>
+              <caption id="scope-caption">Least-privilege tool scopes (<code>clavis:run</code> is never granted by default over HTTP).</caption>
+              <thead><tr><th scope="col">Scope</th><th scope="col">Allows</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>clavis:read</code></th><td>18 read-only tools: code recall, Clavis property graph, impact radius, 16-step batch pack, learnings, scrub preview, CKAN harvest, SPDX-2.3 SBOM, AI engine status and server health.</td></tr>
+                <tr><th scope="row"><code>clavis:write</code></th><td><code>add_shared_learning</code> for scrubbed SHA-256 file-pinned learnings and ADRs.</td></tr>
+                <tr><th scope="row"><code>clavis:run</code></th><td><code>cli_run</code>, <code>cli_result</code>, <code>ai_delegate</code> and <code>ai_pipeline</code> under Iron Wall validation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="self-hosting" aria-labelledby="hosting-title">
+          <h2 id="hosting-title">Self-hosting &amp; Blue/Green daemon</h2>
+          <p>The gateway runs as a single stdlib Python process or under the built-in Blue/Green <code>DaemonSupervisor</code> (active port <code>7625</code>, staging verification port <code>7626</code>) with autonomic <code>MedicEngine</code> self-healing.</p>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-daemon">Copy</button></div>
+            <pre tabindex="0"><code id="d-daemon">clavis daemon install
+clavis daemon start
+clavis maintain --auto</code></pre>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="env-caption">
+            <table>
+              <caption id="env-caption">Core environment variables.</caption>
+              <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>CLAVIS_HOME</code></th><td><code>~/.clavis</code></td><td>State directory for SQLite WAL databases, Merkle ledger and OAuth state.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_HOST</code></th><td><code>127.0.0.1</code></td><td>Bind address. Non-loopback binds require a signed <code>commercial-pro</code>, <code>enterprise-gov</code>, or <code>sovereign-owner</code> Ed25519 license.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_PORT</code></th><td><code>7625</code></td><td>Gateway HTTP port (staging defaults to <code>7626</code>).</td></tr>
+                <tr><th scope="row"><code>CLAVIS_PUBLIC_URL</code></th><td>Not set</td><td>Public HTTPS origin advertised in OAuth metadata.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_PIN</code></th><td>Random 8 digits</td><td>Fixed approval PIN instead of a fresh random PIN per start.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_ALLOWED_ORIGINS</code></th><td>Not set</td><td>Additional browser origins allowed to call <code>/mcp</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>HTTP surface</h3>
+          <p>Everything outside the documented paths returns <code>404</code>. Request bodies are bounded to 4 MiB.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="http-caption">
+            <table>
+              <caption id="http-caption">Gateway endpoints.</caption>
+              <thead><tr><th scope="col">Path</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>/mcp</code></th><td>MCP Streamable HTTP (and legacy SSE at <code>/mcp/sse</code>). Carries <code>Mcp-Session-Id</code> for session-delta deduplication.</td></tr>
+                <tr><th scope="row"><code>/healthz</code>, <code>/readyz</code></th><td>Unauthenticated process liveness (<code>200</code>) and SQLite WAL integrity readiness (<code>200</code> / <code>503</code>) probes for Blue/Green cutover.</td></tr>
+                <tr><th scope="row"><code>/.well-known/oauth-protected-resource</code></th><td>Protected resource metadata (RFC 9728).</td></tr>
+                <tr><th scope="row"><code>/.well-known/oauth-authorization-server</code></th><td>Authorization server metadata (RFC 8414).</td></tr>
+                <tr><th scope="row"><code>/register</code>, <code>/authorize</code>, <code>/token</code>, <code>/revoke</code></th><td>OAuth 2.1 DCR (RFC 7591), PKCE S256 PIN consent, rotating refresh tokens and RFC 7009 revocation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="docker">Docker</h3>
+          <p>The hardened <code>Dockerfile</code> builds on <code>python:3.12-slim</code> with zero third-party packages, runs as non-root <code>USER 65532:65532</code>, stores state in <code>/var/lib/clavis</code> (mode <code>0700</code>), binds <code>CLAVIS_HOST=0.0.0.0</code>, and checks <code>/readyz</code>.</p>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-docker">Copy</button></div>
+            <pre tabindex="0"><code id="d-docker">docker build -t clavis-mcp .
+docker run --rm -p 7625:7625 -v clavis-data:/var/lib/clavis clavis-mcp</code></pre>
+          </div>
+        </section>
+
+        <section id="oauth" aria-labelledby="oauth-title">
+          <h2 id="oauth-title">OAuth 2.1 setup</h2>
+          <p>Clients discover metadata under <code>/.well-known/</code>, self-register at <code>/register</code>, challenge with PKCE <code>S256</code> at <code>/authorize</code> and await your 8-digit terminal PIN approval.</p>
+          <ul>
+            <li>Access tokens expire in 1 hour; refresh tokens expire in 30 days, rotate on every exchange and revoke the session on replay.</li>
+            <li>Only salted SHA-256 token digests touch disk.</li>
+            <li>PIN guesses are rate-limited to 5 attempts per address per 5 minutes.</li>
+          </ul>
+        </section>
+
+        <section id="relay" aria-labelledby="relay-title">
+          <h2 id="relay-title">Cloud relay</h2>
+          <p><code>clavis relay</code> connects outbound over pure-stdlib RFC 6455 WebSocket + TLS SNI to a configured relay origin, forwarding traffic only to your loopback HTTP gateway while scrubbing payloads in both directions.</p>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-relay-hosted">Copy</button></div>
+            <pre tabindex="0"><code id="d-relay-hosted">clavis relay</code></pre>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="relay-caption">
+            <table>
+              <caption id="relay-caption">Options of <code>clavis relay</code>, plus self-hosted HTTPS reverse proxy mode.</caption>
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>--origin</code></th><td><code>https://biscuitmandatory.github.io/clavis/</code></td><td>HTTPS relay registration origin (redirects refused).</td></tr>
+                <tr><th scope="row"><code>--gateway</code></th><td><code>http://127.0.0.1:7625/mcp</code></td><td>SSRF-safe loopback HTTP gateway URL.</td></tr>
+                <tr><th scope="row"><code>--no-scrub</code></th><td>Scrubbing on</td><td>Disable bidirectional gov-grade firewall scrubbing on the tunnel.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For direct self-hosted HTTPS proxies without the hosted relay, set <code>CLAVIS_PUBLIC_URL</code>:</p>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-relay">Copy</button></div>
+            <pre tabindex="0"><code id="d-relay">export CLAVIS_PUBLIC_URL="https://clavis.example.org"
+clavis serve</code></pre>
+          </div>
+        </section>
+
+        <section id="cli" aria-labelledby="cli-title">
+          <h2 id="cli-title">CLI &amp; 23 MCP tools</h2>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmd-caption">
+            <table>
+              <caption id="cmd-caption"><code>clavis</code> subcommands in v1.0.0.</caption>
+              <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>clavis init</code></th><td>Registers Clavis across 22 local AI clients (<code>--all-ais</code>, <code>--clients</code>, <code>--windowless</code>, <code>--http-url</code>, <code>--workspace</code>, <code>--dry-run</code>, <code>--json</code>).</td></tr>
+                <tr><th scope="row"><code>clavis connect</code></th><td>Prints copy-pasteable Streamable HTTP, SSE, OAuth 2.1, Docker, Cloudflare Tunnel, Tailscale Funnel and MCP Inspector setup recipes (<code>--target</code>, <code>--public-url</code>, <code>--json</code>).</td></tr>
+                <tr><th scope="row"><code>clavis export-rules</code></th><td>Generates token-minimal agent rule snippets for <code>agents-md</code>, <code>claude-md</code>, <code>cursor-mdc</code>, <code>copilot-instructions</code> and <code>windsurfrules</code> (<code>--out</code>, <code>--json</code>).</td></tr>
+                <tr><th scope="row"><code>clavis index &lt;dir&gt;</code></th><td>Indexes symbols, references and call graphs across 20 languages into SQLite WAL + FTS5 (plus <code>--prune</code> dead-root cleanup).</td></tr>
+                <tr><th scope="row"><code>clavis serve</code></th><td>Runs the OAuth 2.1 protected Streamable HTTP / SSE gateway and prints the 8-digit PIN.</td></tr>
+                <tr><th scope="row"><code>clavis mcp-stdio</code></th><td>Runs the full 23-tool MCP server over stdin/stdout.</td></tr>
+                <tr><th scope="row"><code>clavis daemon &lt;action&gt;</code></th><td>Manages headless Blue/Green slots: <code>install</code>, <code>start</code>, <code>stop</code>, <code>status</code>, <code>reload</code>, <code>rollback</code>.</td></tr>
+                <tr><th scope="row"><code>clavis maintain --auto</code></th><td>Runs Blue/Green health verification and autonomic <code>MedicEngine</code> SQLite WAL self-healing.</td></tr>
+                <tr><th scope="row"><code>clavis ai &lt;status|ask|route&gt;</code></th><td>Inspects detected AI engines, recommends optimal routing or delegates a scrubbed prompt via <code>AiHub</code>.</td></tr>
+                <tr><th scope="row"><code>clavis oauth &lt;list-pending|approve&gt;</code></th><td>Lists or approves pending OAuth 2.1 authorization requests as the local owner.</td></tr>
+                <tr><th scope="row"><code>clavis edge-proxy</code> / <code>edge-worker</code></th><td>Runs the sanitized WAN OAuth edge proxy forwarding to <code>127.0.0.1:7625</code> or the primary/relay CLI worker.</td></tr>
+                <tr><th scope="row"><code>clavis sbom [target]</code></th><td>Generates and verifies a zero-dependency <code>SPDX-2.3</code> SBOM over the Python AST.</td></tr>
+                <tr><th scope="row"><code>clavis compliance &lt;cmd&gt;</code></th><td>Runs EU &amp; Sweden governance workflows: <code>profiles</code>, <code>assess</code>, <code>pack</code> (10 packs), <code>sbom-cyclonedx</code> (CycloneDX 1.6 + VEX/SSVC), <code>archive-bundle</code> (Ed25519-sealed RA-FS / BFL bundle) and <code>verify-policy</code>.</td></tr>
+                <tr><th scope="row"><code>clavis tune [target]</code></th><td>Runs coordinate recall profile tuning and SHA-256 Read-Back learning pinning on <code>lessons.md</code>.</td></tr>
+                <tr><th scope="row"><code>clavis audit &lt;verify|export&gt;</code></th><td>Verifies the SHA-256 + RFC 6962 binary Merkle ledger (<code>--verify</code>) or exports GDPR / ISO 27001 / EU AI Act reports.</td></tr>
+                <tr><th scope="row"><code>clavis relay</code></th><td>Connects the loopback gateway outbound to a configured relay origin.</td></tr>
+                <tr><th scope="row"><code>clavis benchmark [dir]</code></th><td>Runs deterministic single-turn and 3-turn <code>[IN_SESSION]</code> delta token benchmarks.</td></tr>
+                <tr><th scope="row"><code>clavis status</code></th><td>Displays version, index counts, memory stats, adapters and client states.</td></tr>
+                <tr><th scope="row"><code>clavis doctor</code></th><td>Runs health diagnostics across Python, SQLite FTS5, permissions, Git, firewall, port, adapters and clients.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The 23 native MCP tools</h3>
+          <p>Connected clients see the tools permitted by their granted scopes (legacy 0.2.x aliases <code>get_call_graph</code>, <code>impact_analysis</code>, <code>compliance_report</code> and <code>adapter_status</code> also remain callable).</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tools-caption">
+            <table>
+              <caption id="tools-caption">All 23 native MCP tools in Clavis MCP v1.0.0.</caption>
+              <thead><tr><th scope="col">Tool</th><th scope="col">Scope</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>list_projects</code></th><td>read</td><td>List indexed projects with file and symbol counts.</td></tr>
+                <tr><th scope="row"><code>workspace_map</code></th><td>read</td><td>Summarize all indexed projects and top files within a token budget.</td></tr>
+                <tr><th scope="row"><code>recall_project</code></th><td>read</td><td>Clavis 3-Way RRF Recall (BM25 + PageRank + ACT-R) + L0/L1/L2 knapsack + <code>[IN_SESSION]</code> delta recall with <code>max_visibility</code> scoping.</td></tr>
+                <tr><th scope="row"><code>query_symbols</code></th><td>read</td><td>Search indexed symbols with hybrid BM25 ranking.</td></tr>
+                <tr><th scope="row"><code>get_symbol_body</code></th><td>read</td><td>Return one symbol's source body within a budget, deduplicated per session.</td></tr>
+                <tr><th scope="row"><code>find_references</code></th><td>read</td><td>Find definitions, callers, imports, inheritance sites and callees.</td></tr>
+                <tr><th scope="row"><code>project_map</code></th><td>read</td><td>Token-budgeted file and top-level symbol outline of a project.</td></tr>
+                <tr><th scope="row"><code>query_graph</code></th><td>read</td><td>Query the Clavis Visibility-Scoped Property Graph for nodes and aggregated edges.</td></tr>
+                <tr><th scope="row"><code>get_node</code></th><td>read</td><td>Fetch one Clavis property-graph node and its direct edges by identifier.</td></tr>
+                <tr><th scope="row"><code>impact_radius</code></th><td>read</td><td>Reverse-BFS blast radius across callers, dependents and tests (1 to 6 hops).</td></tr>
+                <tr><th scope="row"><code>batch_context_pack</code></th><td>read</td><td>Execute up to 16 read-only context steps in a single bounded round-trip.</td></tr>
+                <tr><th scope="row"><code>add_shared_learning</code></th><td>write</td><td>Store a scrubbed shared learning or ADR decision, optionally SHA-256 pinned to a file.</td></tr>
+                <tr><th scope="row"><code>list_learnings</code></th><td>read</td><td>List shared learnings and ADRs with automatic SHA-256 staleness flags.</td></tr>
+                <tr><th scope="row"><code>scrub_preview</code></th><td>read</td><td>Preview Clavis 3-Layer Recursive Unbake and 23-detector (+ 3 optional sector packs) GDPR/secret redaction.</td></tr>
+                <tr><th scope="row"><code>cli_run</code></th><td>run</td><td>Start an allow-listed <code>shell=False</code> CLI <code>argv</code> job in <code>auto</code>, <code>read_only</code>, <code>worktree</code> or <code>direct</code> mode.</td></tr>
+                <tr><th scope="row"><code>cli_result</code></th><td>run</td><td>Fetch scrubbed CLI job output or <code>apply</code> / <code>discard</code> its disposable Git worktree.</td></tr>
+                <tr><th scope="row"><code>federated_status</code></th><td>read</td><td>Report index/memory stats and out-of-process adapter status.</td></tr>
+                <tr><th scope="row"><code>gov_harvest_ckan</code></th><td>read</td><td>SSRF-hardened HTTPS CKAN / DCAT-AP metadata harvester with W3C PROV-O provenance.</td></tr>
+                <tr><th scope="row"><code>sbom_verify</code></th><td>read</td><td>Generate and verify an <code>SPDX-2.3</code> SBOM confirming zero third-party imports.</td></tr>
+                <tr><th scope="row"><code>ai_engines</code></th><td>read</td><td>List detected local AI CLIs, desktop apps, API engines and routing profiles.</td></tr>
+                <tr><th scope="row"><code>ai_delegate</code></th><td>run</td><td>Delegate a scrubbed prompt to a subscription AI CLI (including <code>agy</code>) or API engine.</td></tr>
+                <tr><th scope="row"><code>ai_pipeline</code></th><td>run</td><td>Run a bounded multi-step AI delegation pipeline (up to 16 steps).</td></tr>
+                <tr><th scope="row"><code>server_health</code></th><td>read</td><td>Verify SQLite WAL integrity, RFC 6962 audit Merkle chain and runtime readiness.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>MCP resources &amp; prompts</h3>
+          <p>During <code>initialize</code>, Clavis advertises 23 native <code>tools</code>, 7 built-in <code>resources</code>, 3 resource URI templates and 6 turnkey <code>prompts</code>. Resource reads and prompt expansions enforce <code>clavis:read</code>, pass through the 3-Layer Unbake firewall, and log zero-PII audit events:</p>
+          <ul>
+            <li><strong>7 built-in resources (<code>resources/list</code>, <code>resources/read</code>):</strong> <code>clavis://status/health</code>, <code>clavis://projects</code>, <code>clavis://memory/lessons</code>, <code>clavis://compliance/sbom</code>, <code>clavis://compliance/sbom-cyclonedx</code>, <code>clavis://compliance/profiles</code> and <code>clavis://compliance/posture</code>.</li>
+            <li><strong>3 URI templates (<code>resources/templates/list</code>, <code>resources/read</code>):</strong> <code>clavis://project/{project}/map</code>, <code>clavis://compliance/profile/{profile_id}</code> and <code>clavis://compliance/pack/{pack_type}</code>.</li>
+            <li><strong>6 prompts (<code>prompts/list</code>, <code>prompts/get</code>):</strong> <code>clavis-onboard-project</code>, <code>clavis-blast-radius</code>, <code>clavis-compliance-audit</code>, <code>clavis-swedish-public-sector-review</code>, <code>clavis-legal-matter-review</code> and <code>clavis-incident-72h-readiness</code>.</li>
+          </ul>
+
+          <h3>Runner, firewall and compliance settings</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="runner-caption">
+            <table>
+              <caption id="runner-caption">Jobs receive <code>CLAVIS_JOB_ID</code> and <code>CLAVIS_RUN_MODE</code> with internal <code>CLAVIS_*</code> secrets stripped.</caption>
+              <thead><tr><th scope="col">Variable</th><th scope="col">Format</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>CLAVIS_ALLOWED_COMMANDS</code></th><td>Comma-separated names</td><td>Extends the Iron Wall runner allowlist.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_FORBIDDEN_PATHS</code></th><td>Path list</td><td>Adds directories that child processes may never access.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_FORBIDDEN_PROMPT_PATTERNS</code></th><td>JSON regex array</td><td>Rejects matching prompts before delegation.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_FIREWALL_PATTERNS</code></th><td>JSON object</td><td>Adds custom redaction detectors alongside <code>firewall_patterns.json</code>.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_FIREWALL_PACKS</code></th><td>Comma-separated packs</td><td>Enables optional <code>statlig</code>, <code>juridik</code> and <code>foretag</code> detector packs alongside the 23 built-in detectors.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_COMPLIANCE_PROFILE</code></th><td>Profile ID</td><td>Selects <code>statlig_myndighet</code>, <code>juridik_advokat</code>, <code>foretag_enterprise</code> or <code>sakerhetsskydd_airgap</code>.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_ACTIVE_MATTER</code></th><td>Matter identifier</td><td>Enforces Chinese Wall client/docket isolation in <code>juridik_advokat</code> workflows.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_AIRGAP</code></th><td><code>0</code> or <code>1</code></td><td>Forces strict loopback/stdio offline operation with zero WAN or cloud API egress.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="audit" aria-labelledby="audit-title">
+          <h2 id="audit-title">Merkle audit ledger &amp; SPDX-2.3 SBOM</h2>
+          <p>Every tool call, firewall redaction, OAuth decision and CLI worktree action is appended to <code>audit.jsonl</code> as both a linear SHA-256 hash chain and a Clavis RFC 6962 domain-separated binary Merkle tree (<code>0x00</code> leaf prefix, <code>0x01</code> internal node prefix) with zero stored PII.</p>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-audit">Copy</button></div>
+            <pre tabindex="0"><code id="d-audit">clavis audit --verify --json
+clavis audit export --format markdown --out audit-report.md
+clavis sbom src/clavis_mcp</code></pre>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="audit-caption">
+            <table>
+              <caption id="audit-caption">Audit and supply-chain verification options.</caption>
+              <thead><tr><th scope="col">Command / Option</th><th scope="col">Applies to</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>--verify</code> / <code>verify</code></th><td>audit</td><td>Verifies every entry's canonical SHA-256 chain link and computes the RFC 6962 <code>merkle_root</code>.</td></tr>
+                <tr><th scope="row"><code>--format markdown|json</code></th><td>audit export</td><td>Emits GDPR, ISO/IEC 27001:2022 and EU AI Act supporting evidence.</td></tr>
+                <tr><th scope="row"><code>--since ISO</code></th><td>audit export</td><td>Filters summary metrics to entries at or after an ISO-8601 UTC timestamp.</td></tr>
+                <tr><th scope="row"><code>clavis sbom [dir]</code></th><td>sbom</td><td>AST-verifies <code>zero_third_party_verified == true</code> and outputs an <code>SPDX-2.3</code> JSON document.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="adapters" aria-labelledby="adapters-title">
+          <h2 id="adapters-title">Custom process isolation</h2>
+          <p>Clavis ships self-contained with zero bundled third-party adapters and allows optional user-defined custom MCP processes strictly across a JSON-RPC process boundary over stdio or HTTP — never importing, linking or bundling external code into the core runtime.</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="adapter-caption">
+            <table>
+              <caption id="adapter-caption">Replace <code>&lt;NAME&gt;</code> with an uppercase custom identifier such as <code>CUSTOM_TOOL</code>.</caption>
+              <thead><tr><th scope="col">Variable</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>CLAVIS_ADAPTER_&lt;NAME&gt;_CMD</code></th><td>JSON argv array starting an external stdio MCP server.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_ADAPTER_&lt;NAME&gt;_URL</code></th><td>Streamable HTTP endpoint URL of an external MCP server.</td></tr>
+                <tr><th scope="row"><code>CLAVIS_ADAPTER_&lt;NAME&gt;_TOKEN</code></th><td>Optional bearer token for the external HTTP endpoint.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code">
+            <div class="code-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy="d-adapter">Copy</button></div>
+            <pre tabindex="0"><code id="d-adapter">export CLAVIS_ADAPTER_CUSTOM_TOOL_CMD='["custom-mcp-server"]'
+clavis serve</code></pre>
+          </div>
+        </section>
+
+        <section id="licence" aria-labelledby="licence-title">
+          <h2 id="licence-title">Licensing, Ed25519 certificates and voluntary support</h2>
+          <p>Clavis MCP is exclusively owned by <code>BiscuitMandatory</code> under the <strong>Clavis MCP Sovereign &amp; Commercial Dual License v1.0</strong> (<code>LicenseRef-Clavis-Sovereign-Dual-1.0</code>; see <a href="https://github.com/BiscuitMandatory/clavis/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/BiscuitMandatory/clavis/blob/main/NOTICE">NOTICE</a>). Unlicensed installations operate in <code>community-eval</code> (local single-workstation loopback/stdio). Commercial production, WAN/edge/relay exposure, multi-node federation (<code>commercial-pro</code>), and EU/Swedish regulated compliance packs/profiles/archive sealing (<code>enterprise-gov</code>) require a signed RFC 8032 Ed25519 <code>CLV1</code> license managed via <code>clavis license status</code>, <code>clavis license verify</code>, and <code>clavis license install</code>. Voluntary support is accepted only through <a href="https://paypal.me/BiscuitMandatory" rel="noopener noreferrer">PayPal</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p>&copy; 2026 BiscuitMandatory. All Rights Reserved. Licensed under <code>LicenseRef-Clavis-Sovereign-Dual-1.0</code> (<a href="https://github.com/BiscuitMandatory/clavis/blob/main/LICENSE">LICENSE</a> &amp; <a href="https://github.com/BiscuitMandatory/clavis/blob/main/NOTICE">NOTICE</a>).</p>
+      <ul>
+        <li><a href="docs.html" aria-current="page">Docs</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="https://pypi.org/project/clavis-mcp/">PyPI</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="visually-hidden" id="live" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

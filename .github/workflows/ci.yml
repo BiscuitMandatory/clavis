@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  portal-clean-room:
+    name: Source-free portal and clean-room scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Verify zero Python source leakage and clean-room hygiene
+        env:
+          CLEAN_ROOM_DENYLIST: ${{ secrets.CLEAN_ROOM_DENYLIST }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          listing = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True)
+          files = [name for name in listing.stdout.decode("utf-8").split("\0") if name]
+          py_files = [name for name in files if name.lower().endswith(".py")]
+          if py_files:
+              for name in py_files:
+                  print(f"::error file={name}::proprietary Python source must not be published in public portal")
+              sys.exit(1)
+
+          readme_lines = Path("README.md").read_text(encoding="utf-8").splitlines()
+          server = json.loads(Path("server.json").read_text(encoding="utf-8"))
+          expected_marker = f"<!-- mcp-name: {server.get('name', '')} -->"
+          assert readme_lines and readme_lines[0].strip() == expected_marker, expected_marker
+
+          leak_patterns = {
+              "USER_PROFILE_PATH": re.compile(
+                  r"\b[A-Za-z]:[\\/]+Users[\\/]+(?!Public\b|runneradmin\b)[\w.-]+|/(?:home|Users)/(?!runner/|user/|you/)[\w.-]+/"
+              ),
+              "PRIVATE_NETWORK": re.compile(
+                  r"\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b"
+                  r"|https?://[\w.-]+\.(?:internal|intranet|corp|lan|local|home\.arpa)\b"
+              ),
+              "EMAIL": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
+          }
+          denylist = os.environ.get("CLEAN_ROOM_DENYLIST", "").strip()
+          if denylist:
+              leak_patterns["PRIVATE_DENYLIST"] = re.compile(denylist, re.I)
+
+          skipped = re.compile(r"\.(?:jpe?g|png|gif|ico|webp|woff2?|pdf|zip)$", re.I)
+          reserved_email = re.compile(r"@(?:[\w-]+\.)*(?:example\.(?:com|org|net)|(?:invalid|test|example|localhost))$", re.I)
+          findings = []
+          for name in files:
+              if skipped.search(name):
+                  continue
+              try:
+                  text = Path(name).read_text(encoding="utf-8")
+              except (OSError, UnicodeDecodeError):
+                  continue
+              for kind, pattern in leak_patterns.items():
+                  for match in pattern.finditer(text):
+                      if kind == "EMAIL" and (match.group(0).lower() == "git@github.com" or reserved_email.search(match.group(0))):
+                          continue
+                      findings.append((name, text.count("\n", 0, match.start()) + 1, kind))
+          for name, line, kind in findings:
+              print(f"::error file={name},line={line}::clean-room check found {kind} (value withheld)")
+          print(f"portal clean-room check: {len(files)} files scanned, 0 .py files, {len(findings)} finding(s)")
+          sys.exit(1 if findings else 0)
+          PY
+
+  site:
+    name: Site JavaScript syntax and verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Syntax-check site/public/app.js
+        run: node --check site/public/app.js
+      - name: Verify site content (site/verify.mjs)
+        run: node site/verify.mjs

@@ -1,0 +1,101 @@
+publiccodeYmlVersion: "0.4"
+name: "Clavis MCP"
+applicationSuite: "Clavis Sovereign Context Suite"
+url: "https://github.com/BiscuitMandatory/clavis"
+landingURL: "https://biscuitmandatory.github.io/clavis/"
+softwareVersion: "1.0.0"
+releaseDate: "2026-12-30"
+platforms:
+  - windows
+  - linux
+  - mac
+categories:
+  - application-development
+  - it-security
+  - knowledge-management
+  - data-analytics
+usedBy: []
+roadmap: "https://github.com/BiscuitMandatory/clavis/blob/main/SPEC.md"
+developmentStatus: "stable"
+softwareType: "standalone/backend"
+legal:
+  license: "LicenseRef-Clavis-Sovereign-Dual-1.0"
+  mainCopyrightOwner: "BiscuitMandatory"
+  repoOwner: "BiscuitMandatory"
+maintenance:
+  type: "community"
+  contacts:
+    - name: "BiscuitMandatory"
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - sv
+description:
+  en:
+    localisedName: "Clavis MCP"
+    shortDescription: "Local-first sovereign MCP context gateway with 23-detector GDPR firewall, Merkle ledger, and EU/SE compliance."
+    longDescription: >
+      Clavis MCP is a sovereign, local-first Model Context Protocol (MCP) context
+      gateway written purely in the Python 3.11+ standard library with zero third-party
+      runtime dependencies. It provides token-budgeted polyglot code recall across 20
+      languages, 23 native MCP tools, 7 built-in MCP resources, 3 URI templates, and 6
+      turnkey prompts across 22 local AI clients and OAuth 2.1 cloud web connectors.
+      Security and privacy controls include a Clavis Visibility-Scoped Property Graph
+      with multi-turn session delta deduplication, shared architectural memory with
+      SHA-256 staleness verification, bidirectional GDPR and secret scrubbing with
+      Clavis 3-Layer Recursive Unbake across 23 built-in checksum-validated detectors
+      (including ISO 17442 LEI, SE_VAT_NUMBER, Luhn national/payment identifiers, ISO
+      13616 mod-97 IBAN, PEM keys, and API tokens) plus 3 optional sector detector packs
+      (statlig, juridik, foretag), a Clavis RFC 6962 Merkle Ledger zero-PII audit trail,
+      pure-stdlib RFC 8032 Ed25519 signing and verification, OAuth 2.1 PKCE S256 gateway
+      protection, and an Iron Wall least-privilege CLI runner with Git worktree
+      isolation. Built-in clavis compliance tooling delivers deterministic profiles,
+      assessments, 10 evidence packs, dual SPDX-2.3 and CycloneDX 1.6 SBOMs with VEX/SSVC,
+      and signed long-term archive bundles aligned with the EU AI Act (2024/1689), GDPR
+      (2016/679), NIS2 (2022/2555), Cyber Resilience Act (2024/2847), DORA (2022/2554),
+      eIDAS 2.0, and Swedish public-sector, legal, and enterprise governance.
+    documentation: "https://biscuitmandatory.github.io/clavis/compliance.html"
+    features:
+      - "Zero third-party runtime dependencies (100% Python >=3.11 standard library, dual SPDX-2.3 and CRA CycloneDX 1.6 + VEX/SSVC SBOM verified)"
+      - "23 native MCP tools, 7 built-in MCP resources, 3 resource URI templates, and 6 turnkey prompts across 22 local AI clients and OAuth 2.1 connectors"
+      - "GDPR Art. 25 and Art. 32 bidirectional firewall with Clavis 3-Layer Recursive Unbake, 23 built-in checksum-validated detectors (LEI, SE_VAT_NUMBER, IBAN, Luhn IDs), and 3 optional sector packs (statlig, juridik, foretag)"
+      - "Turnkey clavis compliance engine covering EU AI Act (FRIA Art. 27), GDPR (RoPA Art. 30, DPIA Art. 35), NIS2, CRA, DORA, eIDAS 2.0 RFC 8032 Ed25519 seals, and Swedish national law across 4 sector profiles and 10 evidence packs"
+      - "Clavis RFC 6962 Merkle Ledger hash-chained compliance audit trail and signed RA-FS / Bokforingslagen long-term archive bundles with zero PII storage"
+      - "OAuth 2.1 PKCE S256 authorization gateway, Chinese Wall active_matter legal isolation, CLAVIS_AIRGAP offline lockdown, and Iron Wall CLI runner with Git worktree isolation"
+  sv:
+    localisedName: "Clavis MCP"
+    shortDescription: "Lokal suverän MCP-kontextgateway med GDPR-brandvägg, RFC 6962 Merkle-logg, noll beroenden och EU/svensk regelefterlevnad."
+    longDescription: >
+      Clavis MCP är en lokal, suverän kontextgateway för Model Context Protocol (MCP)
+      byggd helt i Pythons standardbibliotek (3.11+) med noll tredjepartsberoenden under
+      LicenseRef-Clavis-Sovereign-Dual-1.0. Plattformen levererar tokenbudgeterad kod- och arkitekturåterkallning
+      över 20 språk, 23 inbyggda MCP-verktyg, 7 MCP-resurser, 3 URI-mallar och 6
+      färdiga styrningsprompter för 22 lokala AI-klienter samt OAuth 2.1-anslutningar.
+      Dubbelriktad maskning via Clavis 3-Layer Recursive Unbake kombinerar 23 inbyggda
+      kontrollsummevaliderade detektorer (inklusive person- och samordningsnummer,
+      organisationsnummer, SE_VAT_NUMBER, ISO 17442 LEI, IBAN, Bankgiro/Plusgiro,
+      svenska telefonnummer, nycklar och tokens) med 3 valbara sektorpaket (statlig,
+      juridik, foretag). Styrningsmotorn clavis compliance är anpassad för DIGG:s
+      principer för Offentlig kod och upphandling enligt LOU (2016:1145) utan
+      leverantörsinlåsning, sekretess- och molnsuveränitetskrav enligt Offentlighets-
+      och sekretesslagen (OSL 2009:400) och eSam, Dataskyddslagen (2018:218) och GDPR,
+      Förvaltningslagen (2017:900) om spårbar och rättssäker handläggning, Arkivlagen
+      (1990:782) och Riksarkivets föreskrifter (RA-FS) genom Ed25519-förseglade
+      arkivpaket, Bokföringslagen (1999:1078, 7 kap. sjuårig arkivering), Sveriges
+      advokatsamfunds vägledande regler om god advokatsed (VRGA, ärendeisolering via
+      active_matter) samt Lagen om företagshemligheter (2018:558). För säkerhetskänslig
+      verksamhet enligt Säkerhetsskyddslagen (2018:585) och Säkerhetsskyddsförordningen
+      (2021:955) framtvingar profilen sakerhetsskydd_airgap strikt lokal offline-drift
+      (CLAVIS_AIRGAP=1), med tydlig redovisning av den juridiska gränsen att mjukvaran
+      kompletterar men aldrig ersätter ackrediterad fysisk luftgap-isolering,
+      signalskydd (RÖS) och godkända kryptosystem för säkerhetsskyddsklassificerade
+      uppgifter.
+    documentation: "https://biscuitmandatory.github.io/clavis/compliance.html"
+    features:
+      - "Noll tredjepartsberoenden (100 % Python >=3.11 standardbibliotek, verifierat med både SPDX-2.3 och CRA CycloneDX 1.6 + VEX/SSVC SBOM) och kryptografisk Ed25519-licensiering (LicenseRef-Clavis-Sovereign-Dual-1.0) direkt från upphovsrättsägaren"
+      - "23 inbyggda MCP-verktyg, 7 MCP-resurser, 3 URI-mallar och 6 styrningsprompter över 22 lokala AI-klienter samt OAuth 2.1 med PKCE S256"
+      - "Dubbelriktad GDPR- och sekretessbrandvägg (Dataskyddslagen 2018:218, OSL 2009:400 & eSam) med 3-lagers rekursiv avkodning, 23 inbyggda detektorer (LEI, SE_VAT_NUMBER, person-/organisationsnummer) samt 3 sektorpaket (statlig, juridik, foretag)"
+      - "Ärendeisolering (Chinese Walls via active_matter) för Advokatsamfundets VRGA och RB 36:5 samt skydd av tekniska affärshemligheter enligt Lagen om företagshemligheter (2018:558)"
+      - "Oföränderlig RFC 6962 Merkle-revisionslogg utan lagrad PII samt RFC 8032 Ed25519-signerade arkivpaket för Förvaltningslagen (2017:900), Arkivlagen (1990:782) / RA-FS och Bokföringslagen (1999:1078)"
+      - "Offline-profilen sakerhetsskydd_airgap (CLAVIS_AIRGAP=1) för isolerade utvecklingsmiljöer, med explicit gränsdragning mot ackrediterat fysiskt luftgap enligt Säkerhetsskyddslagen (2018:585)"

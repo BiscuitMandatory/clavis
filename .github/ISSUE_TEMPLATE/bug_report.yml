@@ -1,0 +1,92 @@
+name: Bug report
+description: Something in Clavis MCP does not behave as documented.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Security issues do not belong here.** Follow [SECURITY.md](https://github.com/BiscuitMandatory/clavis/blob/main/SECURITY.md) instead.
+        Remove tokens, PINs and personal data from everything you paste.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+        - label: My report contains no secrets, tokens, PINs or personal data.
+          required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what did you get instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence of commands or MCP calls that shows the problem.
+      placeholder: |
+        1. clavis serve
+        2. Call the tool `...` with arguments `...`
+        3. See the error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Code index (recall, symbols, references, project map)
+        - Shared memory (learnings, decisions)
+        - Firewall (secret and personal-data scrubbing)
+        - Runner (Iron Wall, worktrees)
+        - Gateway (OAuth 2.1, HTTP, SSE, stdio)
+        - Federation adapters
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      options:
+        - Streamable HTTP (/mcp)
+        - Legacy HTTP+SSE (/mcp/sse)
+        - stdio
+        - Not applicable
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Clavis MCP version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Python version
+      placeholder: "Windows 11, Python 3.12"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client and version
+      placeholder: "Name and version of the AI client"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Paste scrubbed output. This field is rendered as plain text.
+      render: text

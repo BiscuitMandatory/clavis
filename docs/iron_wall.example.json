@@ -1,0 +1,6 @@
+{
+  "forbidden_paths": ["/opt/example-protected-app"],
+  "protected_names": ["example-protected-app", "protected.example"],
+  "protected_ports": [3000, 9000],
+  "stale_markers": ["retired-hub.invalid"]
+}

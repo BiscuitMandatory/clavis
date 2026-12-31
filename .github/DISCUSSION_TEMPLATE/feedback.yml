@@ -1,0 +1,44 @@
+title: "feedback: "
+labels: ["community-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us how Clavis MCP works for you in real use: what saved tokens, what took effort to set up and where the rough edges are.
+
+        Bugs belong in an [issue](https://github.com/BiscuitMandatory/clavis/issues/new/choose). **Security issues do not belong here**; follow [SECURITY.md](https://github.com/BiscuitMandatory/clavis/blob/main/SECURITY.md) instead.
+        Remove tokens, PINs, private paths, internal host names and personal data from everything you paste.
+  - type: textarea
+    id: experience
+    attributes:
+      label: Your experience
+      description: What do you use Clavis MCP for, and how has it gone so far?
+    validations:
+      required: true
+  - type: textarea
+    id: token-savings
+    attributes:
+      label: Token savings
+      description: Measured or estimated numbers and how you measured them. Rough figures are fine if you say that they are rough.
+  - type: textarea
+    id: client-setup
+    attributes:
+      label: AI client setup notes
+      description: Client name and version, transport, and anything that was not obvious when connecting.
+  - type: textarea
+    id: rough-edges
+    attributes:
+      label: Rough edges
+      description: What was confusing, slow or surprising?
+  - type: input
+    id: environment
+    attributes:
+      label: Clavis MCP version, operating system and Python version
+      placeholder: "1.0.0, Windows 11, Python 3.12"
+  - type: checkboxes
+    id: clean-room
+    attributes:
+      label: Before you post
+      options:
+        - label: My post contains no secrets, tokens, PINs or personal data.
+          required: true
